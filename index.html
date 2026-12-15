@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CUPC-EPUC · Sitio nacional</title>
+<meta name="claude:search" content="Prototipo del nuevo sitio web nacional de una iglesia pentecostal en Canadá, con portada cinematográfica de tres diapositivas, nubes en movimiento y buscador de iglesias por provincia, ciudad y distrito. Se puede filtrar el directorio de congregaciones, abrir la ficha de cada iglesia con dirección y contacto, y leer historia, creencias, junta directiva, departamentos y eventos. Diseño en azules del logo, tipografía geométrica y selector de idioma español, francés e inglés.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#edf0f6; --bg2:#f4f6fa; --bg3:#fbfcfe;
+  --ink:#111111; --ink2:#333333; --mute:#5f6779;
+  --blue:#4B6CB7; --navy:#182848; --grad:linear-gradient(100deg,#4B6CB7 0%,#182848 100%);
+  --ease:cubic-bezier(.65,0,.35,1); --out:cubic-bezier(.16,1,.3,1);
+  --pad:clamp(20px,9.5vw,170px);
+  --font:"futura-pt","Futura PT","Jost",Futura,"Century Gothic",system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg);scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;font:400 16.5px/1.6 var(--font);color:var(--ink);overflow-x:hidden;-webkit-font-smoothing:antialiased;
+  background:linear-gradient(180deg,var(--bg) 0,var(--bg) 115vh,var(--bg2) 175vh,var(--bg3) 100%)}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;padding:0}
+h1,h2,h3,h4{margin:0;font-weight:500}
+@media (hover:hover) and (pointer:fine){ html.cur, html.cur *{cursor:none!important} }
+
+/* ---------- cursor ---------- */
+#cur{position:fixed;left:0;top:0;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:rgba(24,40,72,.5);
+  pointer-events:none;z-index:9999;transition:width .25s var(--out),height .25s var(--out),margin .25s var(--out),background .25s,border .25s;opacity:0}
+html.cur #cur{opacity:1}
+#cur.hov{width:38px;height:38px;margin:-19px 0 0 -19px;background:rgba(75,108,183,.35)}
+#cur.down{width:44px;height:44px;margin:-22px 0 0 -22px;background:transparent;border:5px solid rgba(24,40,72,.9)}
+
+/* ---------- nav ---------- */
+nav.top{position:fixed;inset:0 0 auto;height:74px;z-index:50;display:flex;align-items:center;gap:20px;padding:0 var(--pad);
+  color:rgba(255,255,255,.94);border-bottom:1px solid rgba(255,255,255,.28);transition:background .5s,color .5s,border-color .5s}
+nav.top.solid{background:rgba(237,240,246,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--ink);border-color:rgba(24,40,72,.08)}
+.brand{display:flex;align-items:center;height:46px;flex:none}
+.brand img{height:42px;width:auto}
+.brand .c{display:none}
+nav.top.solid .brand .w{display:none} nav.top.solid .brand .c{display:block}
+.vdiv{width:1px;height:42px;background:currentColor;opacity:.45;margin:0 8px;flex:none}
+.lang{display:flex;gap:2px;font-size:12.5px;letter-spacing:.04em}
+.lang button{padding:6px 7px;border-radius:6px;opacity:.7}
+.lang button.on{opacity:1;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.links{display:flex;gap:clamp(18px,2.6vw,44px);margin:0 auto;font-size:14.5px}
+.links a{text-decoration:none;position:relative;padding:4px 0}
+.links a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .45s var(--out)}
+.links a:hover::after{transform:scaleX(1);transform-origin:left}
+.nright{display:flex;align-items:center;gap:18px;margin-left:auto;font-size:14px}
+.nright .give{text-decoration:none}
+.pill{display:flex;align-items:center;gap:10px;border:1.5px solid currentColor;border-radius:9px;padding:5px 6px 5px 10px}
+.pill .dot{width:24px;height:24px;border-radius:50%;background:currentColor;display:grid;place-items:center}
+.pill .dot svg{stroke:var(--navy)}
+nav.top:not(.solid) .pill .dot svg{stroke:var(--navy)}
+nav.top.solid .pill .dot svg{stroke:#fff}
+.ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* ---------- hero ---------- */
+.hero{position:relative;height:100vh;min-height:680px;overflow:hidden;background:var(--navy)}
+.stack{position:absolute;inset:0;will-change:transform}
+.slide{position:absolute;inset:0;overflow:hidden}
+.slide .ph{position:absolute;inset:-3%;background-size:cover;transform:scale(1.04);will-change:transform}
+.slide .tint{position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,20,46,.6) 0%,rgba(12,20,46,.6) 55%,rgba(12,20,46,.25) 85%,rgba(12,20,46,.1) 100%)}
+.slide h1{filter:drop-shadow(0 4px 22px rgba(6,12,32,.6));position:absolute;left:clamp(20px,6.2vw,120px);top:calc(74px + 7vh);font-weight:700;text-transform:uppercase;line-height:.92;
+  font-size:7.4vw;letter-spacing:-.01em;margin:0;white-space:nowrap}
+.slide h1 .ln{display:block;overflow:hidden;padding:.26em 0 .04em;margin-top:-.22em}
+.slide h1 .w{display:inline-block;margin-right:.22em;padding-top:.22em;margin-top:-.22em;
+  background:linear-gradient(180deg,rgba(255,255,255,.97) 0%,rgba(255,255,255,.95) 45%,rgba(255,255,255,.55) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;transform:translateY(105%)}
+.hero.go .slide h1 .w{transform:none;transition:transform 1.15s var(--out)}
+.clouds{position:absolute;left:-4%;right:-4%;bottom:-6%;height:78%;z-index:7;pointer-events:none;mix-blend-mode:screen}
+.clouds i,.ctop i{position:absolute;inset:0;background:url(assets/nubes.jpg) center bottom/cover no-repeat;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 38%);mask-image:linear-gradient(180deg,transparent 0%,#000 38%)}
+.clouds i.a{animation:drA 26s ease-in-out infinite alternate}
+.clouds i.b{transform:scaleX(-1);opacity:.85;animation:drB 34s ease-in-out infinite alternate}
+@keyframes drA{from{transform:translateX(-2.5%)}to{transform:translateX(2.5%)}}
+@keyframes drB{from{transform:scaleX(-1) translate(-3%,0)}to{transform:scaleX(-1) translate(3%,-4%)}}
+.ctop{position:absolute;left:-4%;right:-4%;top:-30%;height:80%;z-index:7;opacity:0;pointer-events:none;mix-blend-mode:screen}
+.ctop i{transform:scaleY(-1)}
+.fade{position:absolute;left:0;right:0;bottom:0;height:46%;z-index:8;pointer-events:none;
+  background:linear-gradient(180deg,rgba(237,240,246,0) 0%,rgba(237,240,246,.45) 45%,rgba(237,240,246,.92) 82%,#edf0f6 100%)}
+.mist{position:absolute;top:0;bottom:0;width:34vw;z-index:6;pointer-events:none;opacity:0;filter:blur(10px);
+  background:radial-gradient(ellipse 50% 60% at 50% 50%,rgba(230,238,255,.78),transparent 70%)}
+
+/* rail */
+.rail{position:absolute;inset:0;z-index:9;pointer-events:none;will-change:transform}
+.ring{position:absolute;border-radius:50%;border:1.6px solid rgba(255,255,255,.5);opacity:0;transition:all .9s var(--ease),opacity 1s}
+.thumb{position:absolute;border-radius:50%;pointer-events:auto;border:3px solid rgba(255,255,255,.92);box-shadow:0 10px 26px rgba(10,20,50,.32);
+  background-size:cover;background-position:center;transform:scale(0);transition:top .9s var(--ease),left .9s var(--ease),width .9s var(--ease),height .9s var(--ease),box-shadow .3s}
+.thumb.in{transform:scale(1);transition:top .9s var(--ease),left .9s var(--ease),width .9s var(--ease),height .9s var(--ease),transform .8s var(--out),box-shadow .3s}
+.thumb.in:hover{transform:scale(1.07);box-shadow:0 16px 36px rgba(10,20,50,.42)}
+.thumb.on::after{content:"";position:absolute;inset:-12px;border-radius:50%;border:1.5px solid rgba(255,255,255,.55)}
+.conn{position:absolute;height:3px;border-radius:3px;background:#fff;transform-origin:right;transition:transform .5s var(--out),top .9s var(--ease),left .9s var(--ease),opacity .4s}
+.conn.off{transform:scaleX(0)}
+.cap{position:absolute;display:flex;gap:16px;color:#fff;transform:translateY(-50%);padding:18px 22px 18px 18px;border-radius:16px;background:rgba(24,40,72,.42);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);box-shadow:0 18px 40px rgba(10,20,50,.25);transition:top .9s var(--ease),left .9s var(--ease)}
+.cap .bar{width:3px;border-radius:3px;background:#fff;min-height:70px;height:5.2vw;flex:none;transform-origin:top;transition:transform .6s var(--out)}
+.cap.off .bar{transform:scaleY(0)}
+.cap{transition:top .9s var(--ease),left .9s var(--ease),opacity .4s}
+.cap.off{opacity:0}
+.cap .tx{clip-path:inset(0 0 0 0);transition:clip-path .9s var(--out)}
+.cap.off .tx{clip-path:inset(0 100% 0 0);transition:clip-path .3s}
+.rail .cap{pointer-events:auto;text-decoration:none;transition:top .9s var(--ease),left .9s var(--ease),opacity .4s,background .3s,transform .3s}
+.rail .cap:hover{background:rgba(24,40,72,.6)}
+.capgo{display:inline-block;margin-top:10px;font-size:13.5px;font-weight:600;border-bottom:1.5px solid rgba(255,255,255,.7);padding-bottom:2px}
+.cap h3{font-weight:300;font-size:clamp(26px,2.75vw,40px);line-height:1.1;text-shadow:0 2px 18px rgba(10,20,50,.55);white-space:nowrap}
+.cap p{margin:.4em 0 0;font-size:clamp(12.5px,1vw,14.5px);opacity:.9;max-width:260px;line-height:1.45;text-shadow:0 1px 10px rgba(10,20,50,.7),0 0 2px rgba(10,20,50,.5)}
+
+/* search */
+.search{position:absolute;left:50%;bottom:calc(20vh + 2px);transform:translate(-50%,30px);opacity:0;z-index:30;width:min(900px,calc(100% - 40px));
+  height:90px;border-radius:26px;background:rgba(255,255,255,.93);box-shadow:0 18px 60px rgba(24,40,72,.18);display:flex;align-items:center;padding:0 10px 0 9px;gap:4px;
+  transition:transform 1s var(--out),opacity 1s}
+.herowrap.go .search{transform:translate(-50%,0);opacity:1}
+.fld{flex:1;height:72px;border-radius:14px;display:flex;align-items:center;gap:12px;padding:0 18px;text-align:left;transition:background .3s,box-shadow .3s;position:relative}
+.fld.wide{flex:1.35}
+.fld:hover,.fld.act{background:#fff;box-shadow:0 8px 24px rgba(24,40,72,.13)}
+.fld b{display:block;font-weight:500;font-size:20px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fld small{display:block;font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fld .ico{width:16px;height:16px;color:var(--blue)}
+.go-btn{width:44px;height:44px;border-radius:11px;background:var(--grad);display:grid;place-items:center;flex:none;transition:transform .3s var(--out);margin-left:6px}
+.go-btn:hover{transform:scale(1.1) rotate(-8deg)}
+.go-btn .ico{stroke:#fff;width:18px;height:18px}
+.pop{position:absolute;top:calc(100% + 12px);left:0;min-width:260px;max-height:330px;overflow:auto;background:#fff;border-radius:18px;padding:10px;z-index:20;
+  box-shadow:0 30px 70px rgba(24,40,72,.25);opacity:0;transform:translateY(-8px);pointer-events:none;transition:opacity .25s,transform .35s var(--out)}
+.pop.open{opacity:1;transform:none;pointer-events:auto}
+.pop button{display:flex;justify-content:space-between;gap:16px;width:100%;padding:10px 12px;border-radius:10px;text-align:left;font-size:15px}
+.pop button:hover,.pop button.sel{background:#eef2fb}
+.pop button.sel{font-weight:600;color:var(--navy)}
+.pop button span{color:var(--mute);font-size:13px}
+
+/* ---------- sections ---------- */
+.wrap{padding:0 var(--pad)}
+.stays{position:relative;z-index:15;margin-top:-17vh;padding-bottom:40px}
+.shead{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:22px}
+h2.t{font-weight:300;font-size:clamp(30px,3vw,46px);line-height:1.05;letter-spacing:-.01em;color:var(--navy)}
+h2.t strong{font-weight:700}
+.lead{color:var(--ink2);max-width:62ch;margin:.6em 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px}
+.chip{border:1.4px solid rgba(24,40,72,.25);border-radius:20px;padding:7px 15px;font-size:14px;transition:all .3s}
+.chip:hover{border-color:var(--navy)}
+.chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.seeall{border:1.4px solid var(--ink);border-radius:20px;padding:7px 18px;font-size:14px;transition:all .3s}
+.seeall:hover{background:var(--ink);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2.2vw,30px)}
+.card{position:relative;aspect-ratio:203/268;border-radius:12px;overflow:hidden;box-shadow:0 12px 30px rgba(24,40,72,.16);text-align:left;color:#fff;
+  opacity:0;transform:translateY(40px);transition:opacity .9s var(--out),transform .9s var(--out),box-shadow .5s}
+.card.vis{opacity:1;transform:none}
+.card.vis:hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(24,40,72,.26)}
+.card .im{position:absolute;inset:0;background-size:cover;transition:transform 1.2s var(--out)}
+.card:hover .im{transform:scale(1.07)}
+.card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,17,17,0) 40%,rgba(17,25,50,.82) 100%)}
+.card .tag{position:absolute;left:12px;top:12px;z-index:2;background:rgba(255,255,255,.82);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:var(--ink);
+  border-radius:6px;padding:4px 8px;font-size:11.5px;font-weight:600}
+.card .tag span{opacity:.6;font-weight:400}
+.card .fav{position:absolute;right:12px;top:12px;z-index:2;width:30px;height:30px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--navy)}
+.card .fav .ico{width:15px;height:15px}
+.card .fav.on{color:var(--blue)} .card .fav.on .ico{fill:var(--blue)}
+.card .fav.pop1{animation:pp .4s var(--out)}
+@keyframes pp{50%{transform:scale(1.35)}}
+.card .bot{position:absolute;left:14px;right:14px;bottom:14px;z-index:2}
+.card .bot b{display:block;font-weight:600;font-size:16px;line-height:1.2}
+.card .bot small{display:flex;align-items:center;gap:5px;font-size:12.5px;opacity:.9;margin-top:4px}
+.card .bot small .ico{width:12px;height:12px}
+.card .bot em{display:block;font-style:normal;font-size:12.5px;opacity:.85;margin-top:4px}
+.empty{padding:30px;border:1.5px dashed rgba(24,40,72,.25);border-radius:14px;color:var(--ink2)}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+
+section.blk{padding-top:clamp(70px,9vw,130px);padding-bottom:clamp(70px,9vw,130px)}
+.about{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(30px,5vw,80px);align-items:center}
+.about .pic{border-radius:14px;overflow:hidden;aspect-ratio:4/4.4;box-shadow:0 20px 50px rgba(24,40,72,.2);position:relative}
+.about .pic img{width:100%;height:100%;object-fit:cover}
+.about .pic .badge{position:absolute;left:16px;bottom:16px;width:min(70%,280px);background:rgba(255,255,255,.9);border-radius:12px;padding:14px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:34px;border-top:1px solid rgba(24,40,72,.14);padding-top:24px}
+.stats b{display:block;font-weight:700;font-size:clamp(30px,3.4vw,50px);line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stats span{font-size:13.5px;color:var(--ink2)}
+.beliefs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:50px}
+.bel{background:#fff;border-radius:14px;padding:22px;box-shadow:0 10px 30px rgba(24,40,72,.07)}
+.bel .ico{width:28px;height:28px;color:var(--blue);stroke-width:1.2;margin-bottom:12px}
+.bel h4{font-weight:600;font-size:16px;color:var(--navy)}
+.bel p{margin:.4em 0 0;font-size:14.5px;color:var(--ink2)}
+
+.story{position:relative;color:#fff;background:var(--navy);overflow:hidden}
+.story .bgp{position:absolute;inset:0;background:url(assets/fotos/hero3.jpg) center/cover;opacity:.22}
+.story::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(75,108,183,.85),rgba(24,40,72,.96) 60%);z-index:1}
+.story .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(30px,5vw,80px)}
+.story h2.t{color:#fff}
+.story p{color:rgba(255,255,255,.86)}
+.story blockquote{margin:26px 0 0;padding-left:20px;border-left:3px solid #fff;font-size:clamp(20px,1.8vw,26px);font-weight:300;line-height:1.35}
+.mv{display:grid;gap:18px;align-content:center}
+.mv div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:24px;backdrop-filter:blur(4px)}
+.mv h3{font-weight:700;font-size:15px;letter-spacing:.02em}
+.mv p{margin:.5em 0 0;font-size:15.5px}
+
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2.2vw,30px);margin-top:34px}
+.person{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 12px 30px rgba(24,40,72,.1)}
+.person img{width:100%;aspect-ratio:1;object-fit:cover}
+.person div{padding:16px 18px 18px}
+.person b{display:block;font-size:17px;font-weight:600;color:var(--navy)}
+.person span{font-size:13.5px;color:var(--ink2)}
+
+.deps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2.2vw,30px);margin-top:34px}
+.dep{border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 12px 30px rgba(24,40,72,.1)}
+.dep img{width:100%;aspect-ratio:1;object-fit:cover;transition:transform 1.2s var(--out)}
+.dep:hover img{transform:scale(1.05)}
+.dep .ov{overflow:hidden}
+.dep div.tx{padding:16px 18px 20px}
+.dep b{display:block;font-weight:600;color:var(--navy)}
+.dep p{margin:.35em 0 0;font-size:14px;color:var(--ink2)}
+
+.ladies{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(30px,5vw,80px);align-items:center;background:#fff;border-radius:20px;padding:clamp(22px,4vw,56px);box-shadow:0 20px 50px rgba(24,40,72,.08)}
+.ladies .cover{border-radius:12px;overflow:hidden;box-shadow:0 20px 40px rgba(24,40,72,.2);max-width:340px}
+.ladies .dl{height:46px;width:auto;margin-bottom:18px}
+.months{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:22px}
+.months a,.months span{display:block;text-align:center;padding:10px 6px;border-radius:10px;font-size:14px;text-decoration:none;border:1.4px solid rgba(24,40,72,.18)}
+.months a:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
+.months span{opacity:.5}
+
+.events{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(18px,2.4vw,30px);margin-top:34px}
+.ev{border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 12px 30px rgba(24,40,72,.1)}
+.ev .hd{background:var(--grad);color:#fff;padding:24px 26px;display:flex;gap:20px;align-items:center;justify-content:space-between}
+.ev .hd img{height:82px;width:auto}
+.ev .hd b{display:block;font-size:22px;font-weight:600;line-height:1.15}
+.ev .hd span{font-size:14px;opacity:.9}
+.ev ul{list-style:none;margin:0;padding:8px 26px 22px}
+.ev li{display:grid;grid-template-columns:86px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid rgba(24,40,72,.08);font-size:14.5px}
+.ev li:last-child{border:0}
+.ev li time{font-weight:600;color:var(--blue)}
+.ev li small{display:block;color:var(--mute);font-size:13px}
+.ev .lk{display:flex;flex-wrap:wrap;gap:8px;padding:0 26px 24px}
+.past{display:inline-block;background:rgba(255,255,255,.2);border-radius:20px;padding:3px 10px;font-size:12px;margin-top:6px}
+
+footer{background:var(--navy);color:rgba(255,255,255,.85);padding:70px var(--pad) 34px;margin-top:40px}
+footer .cols{display:grid;grid-template-columns:1.4fr repeat(3,minmax(0,1fr));gap:30px}
+footer img{height:64px;width:auto}
+footer h4{color:#fff;font-weight:600;font-size:15px;margin-bottom:10px}
+footer a{display:block;text-decoration:none;font-size:14.5px;padding:3px 0;opacity:.85}
+footer a:hover{opacity:1;text-decoration:underline}
+footer .copy{border-top:1px solid rgba(255,255,255,.15);margin-top:44px;padding-top:20px;font-size:13px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+
+/* ---------- detail ---------- */
+.detail{position:fixed;inset:0;z-index:40;background:#fff;overflow:auto;opacity:0;pointer-events:none;transition:opacity .55s}
+.detail.open{opacity:1;pointer-events:auto}
+.detail .band{position:absolute;left:0;right:0;top:0;height:290px;background:var(--bg)}
+.detail .in{position:relative;padding:100px var(--pad) 60px}
+.crumb{font-size:12.5px;display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.crumb a{text-decoration:none;cursor:pointer}
+.crumb a:hover{text-decoration:underline}
+.crumb .last{color:var(--mute)}
+.dcols{display:grid;grid-template-columns:1.18fr 1fr;gap:clamp(26px,4vw,60px)}
+.dmain{aspect-ratio:512/445;border-radius:10px;overflow:hidden;position:relative;background:#dfe4ef}
+.dmain .im{position:absolute;inset:0;background-size:cover;opacity:0}
+.dmain.landed .im{opacity:1}
+.dthumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.dthumbs div{aspect-ratio:1;border-radius:10px;background-size:cover;background-position:center;position:relative;overflow:hidden;transition:transform .4s var(--out)}
+.dthumbs div:hover{transform:translateY(-4px)}
+.dthumbs .more{display:grid;place-items:center;color:#fff;font-size:22px;font-weight:600;cursor:pointer}
+.dthumbs .more::before{content:"";position:absolute;inset:0;background:rgba(24,40,72,.6)}
+.dthumbs .more span{position:relative;text-align:center;font-size:15px;line-height:1.2}
+.dthumbs .more span b{display:block;font-size:26px}
+.rise{opacity:0;transform:translateY(26px)}
+.detail.open .rise{opacity:1;transform:none;transition:opacity .7s var(--out),transform .9s var(--out)}
+.dname{font-weight:300;font-size:clamp(30px,2.8vw,40px);line-height:1.08;color:var(--navy)}
+.dname strong{font-weight:700}
+.host{display:flex;align-items:center;gap:10px;margin:14px 0 4px;font-size:14.5px}
+.av{width:30px;height:30px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:600;flex:none}
+.roles{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 18px}
+.roles span{font-size:12.5px;background:#eef2fb;color:var(--navy);border-radius:20px;padding:4px 10px}
+.dsub{font-weight:600;font-size:18px;color:var(--navy);margin:22px 0 6px}
+.dtext{color:var(--ink2);font-size:15.5px;margin:0}
+.visit{background:#fff;border-radius:18px;box-shadow:0 18px 50px rgba(24,40,72,.14);padding:22px;margin-top:22px}
+.visit .addr{background:#f3f5f9;border-radius:12px;padding:14px 16px;display:grid;gap:10px}
+.visit .row{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;overflow-wrap:anywhere}
+.visit .row .ico{color:var(--blue);margin-top:3px}
+.visit .row small{display:block;color:var(--mute);font-size:12px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn{display:inline-flex;align-items:center;gap:8px;justify-content:center;padding:13px 22px;border-radius:30px;background:var(--grad);color:#fff;font-weight:600;font-size:15px;text-decoration:none;min-height:46px;transition:transform .3s var(--out),box-shadow .3s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(24,40,72,.3)}
+.btn.ghost{background:transparent;color:var(--navy);border:1.5px solid var(--navy)}
+.btn.done{background:#2f7d5b}
+.distrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-top:1px solid rgba(24,40,72,.1);border-bottom:1px solid rgba(24,40,72,.1);padding:16px 0;margin-top:22px;font-size:14.5px}
+.distrow b{font-size:22px;font-weight:700;color:var(--navy)}
+.avs{display:flex}
+.avs .av{width:36px;height:36px;border:2px solid #fff;margin-left:-10px}
+.avs .av:first-child{margin-left:0}
+.amen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px;margin-top:10px}
+.amen div{display:flex;gap:10px;align-items:center;font-size:14.5px}
+.amen .ico{color:var(--blue);width:22px;height:22px}
+.similar{margin-top:60px}
+.flight{position:fixed;z-index:60;background-size:cover;pointer-events:none;border-radius:12px;transition:all .9s cubic-bezier(.65,0,.35,1)}
+
+
+/* donaciones */
+.give-s{position:relative;color:#fff;background:var(--navy);overflow:hidden;border-radius:24px;margin:0 var(--pad);padding:clamp(28px,5vw,70px)}
+.give-s::before{content:"";position:absolute;inset:0;background:url(assets/fotos/hero2.jpg) center 60%/cover;opacity:.28}
+.give-s::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(24,40,72,.96) 35%,rgba(75,108,183,.75))}
+.give-s>div{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(26px,4vw,64px);align-items:center}
+.give-s h2.t{color:#fff}
+.give-s .lead{color:rgba(255,255,255,.88)}
+.uses{list-style:none;padding:0;margin:22px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.uses li{display:flex;gap:10px;align-items:flex-start;font-size:15px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:12px 14px}
+.uses .ico{color:#9fb6ec;margin-top:2px}
+.etr{background:#fff;color:var(--ink);border-radius:18px;padding:clamp(20px,2.6vw,32px);box-shadow:0 24px 60px rgba(5,10,30,.35)}
+.etr h3{font-weight:600;font-size:20px;color:var(--navy);display:flex;align-items:center;gap:10px}
+.etr ol{margin:16px 0 0;padding:0;list-style:none;counter-reset:s;display:grid;gap:12px}
+.etr ol li{counter-increment:s;display:grid;grid-template-columns:30px 1fr;gap:10px;font-size:15px;align-items:start}
+.etr ol li::before{content:counter(s);width:28px;height:28px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:600}
+.mailbox{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap;background:#eef2fb;border-radius:12px;padding:12px 12px 12px 16px;margin-top:18px}
+.mailbox b{font-size:17px;color:var(--navy);overflow-wrap:anywhere}
+.mailbox button{background:var(--navy);color:#fff;border-radius:10px;padding:10px 16px;font-size:14px;font-weight:600;min-height:44px}
+.etr small{display:block;color:var(--mute);font-size:13px;margin-top:12px}
+.nav-give{border-radius:30px;padding:8px 18px;font-weight:600;text-decoration:none;background:#fff;color:var(--navy);font-size:14px;transition:transform .3s var(--out)}
+.nav-give:hover{transform:translateY(-2px)}
+nav.top.solid .nav-give{background:var(--grad);color:#fff}
+@media (max-width:1000px){.give-s>div{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.uses{grid-template-columns:minmax(0,1fr)}.give-s{margin:0 12px;border-radius:18px}}
+
+/* mega menu + drawer */
+.mm-btn{display:inline-flex;align-items:center;gap:6px;padding:4px 0;font-size:14.5px}
+.mm-btn svg{width:12px;height:12px;transition:transform .3s}
+.mm-btn[aria-expanded=true] svg{transform:rotate(180deg)}
+.mega{position:fixed;top:74px;left:0;right:0;z-index:49;background:rgba(246,248,252,.97);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(24,40,72,.1);box-shadow:0 30px 60px rgba(24,40,72,.18);padding:26px var(--pad) 30px;color:var(--ink);
+  opacity:0;transform:translateY(-12px);pointer-events:none;transition:opacity .3s,transform .45s var(--out)}
+.mega.open{opacity:1;transform:none;pointer-events:auto}
+.mega .row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.mega a{display:flex;gap:14px;align-items:center;text-decoration:none;padding:12px;border-radius:14px;transition:background .25s}
+.mega a:hover{background:#fff;box-shadow:0 10px 26px rgba(24,40,72,.1)}
+.mega img{width:58px;height:58px;border-radius:12px;object-fit:cover;flex:none}
+.mega b{display:block;font-weight:600;color:var(--navy);font-size:15px}
+.mega span{display:block;font-size:13px;color:var(--mute);line-height:1.35}
+.mega .hd{font-size:13px;color:var(--mute);margin:0 0 10px 12px}
+.drawer{position:fixed;inset:0 0 0 auto;width:min(380px,88vw);z-index:70;background:#fff;box-shadow:-20px 0 60px rgba(24,40,72,.25);padding:22px 24px;overflow:auto;
+  transform:translateX(105%);transition:transform .5s var(--out)}
+.drawer.open{transform:none}
+.drawer .x{position:absolute;right:16px;top:16px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:24px;color:var(--navy)}
+.drawer h4{font-size:13px;color:var(--mute);font-weight:500;margin:26px 0 6px}
+.drawer a{display:flex;align-items:center;gap:12px;padding:10px 0;text-decoration:none;font-size:17px;color:var(--navy);border-bottom:1px solid rgba(24,40,72,.07)}
+.drawer a img{width:40px;height:40px;border-radius:10px;object-fit:cover}
+.scrim{position:fixed;inset:0;background:rgba(12,20,46,.35);z-index:69;opacity:0;pointer-events:none;transition:opacity .4s}
+.scrim.open{opacity:1;pointer-events:auto}
+.dep{cursor:pointer;text-align:left;transition:transform .5s var(--out),box-shadow .5s}
+.dep:hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(24,40,72,.2)}
+.dep .more{display:inline-flex;gap:6px;align-items:center;margin-top:10px;font-size:13.5px;font-weight:600;color:var(--blue)}
+
+/* department page */
+.dhero{position:relative;height:calc(min(52vh,520px) + 64px);min-height:420px;color:#fff;overflow:hidden}
+.dhero .im{position:absolute;inset:-2%;background-size:cover;background-position:center;filter:saturate(1.05);transform:scale(1.06);transition:transform 1.6s var(--out)}
+.dpage.open .dhero .im{transform:scale(1)}
+.dhero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,20,46,.92) 0%,rgba(24,40,72,.75) 45%,rgba(75,108,183,.35) 100%)}
+.dhero .tx{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(28px,6vh,60px);z-index:2}
+.dhero .crumb{color:rgba(255,255,255,.85)}
+.dhero h1{font-weight:700;text-transform:uppercase;font-size:clamp(40px,6.4vw,104px);line-height:.95;letter-spacing:-.01em}
+.dhero p{max-width:60ch;margin:14px 0 0;font-size:clamp(16px,1.3vw,19px);opacity:.92}
+.dbody{padding:clamp(40px,6vw,80px) var(--pad) 70px}
+.mv2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2.2vw,30px)}
+.mv2 div{background:var(--bg);border-radius:16px;padding:clamp(22px,2.6vw,34px)}
+.mv2 h3{font-weight:700;color:var(--navy);font-size:15px}
+.mv2 p{margin:.6em 0 0;font-size:clamp(17px,1.4vw,20px);font-weight:300;line-height:1.45;color:var(--ink)}
+.draftn{font-size:12.5px;color:var(--blue);margin-top:10px}
+.comm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.2vw,30px);margin-top:22px}
+.mem{display:flex;gap:16px;align-items:center;background:#fff;border-radius:16px;padding:20px;box-shadow:0 12px 30px rgba(24,40,72,.1)}
+.mem .av{width:58px;height:58px;font-size:18px;color:#fff;display:grid}
+.mem .av.tbd{background:#e3e8f2;color:var(--mute)}
+.mem small{display:block;font-size:12.5px;color:var(--blue);font-weight:600}
+.mem b{display:block;font-size:17px;font-weight:600;color:var(--navy)}
+.mem span{display:block;font-size:13px;color:var(--mute)}
+.mem i{font-style:normal;color:var(--mute);font-weight:400}
+.h3t{font-weight:300;font-size:clamp(26px,2.4vw,36px);color:var(--navy);margin:clamp(44px,6vw,72px) 0 0}
+.evempty{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;margin-top:22px;border:1.5px dashed rgba(24,40,72,.22);border-radius:16px;padding:24px}
+.evempty .ico{width:34px;height:34px;color:var(--blue)}
+.evempty b{display:block;color:var(--navy);font-size:17px}
+.evempty span{color:var(--ink2);font-size:15px}
+.others .dep img{aspect-ratio:16/9}
+.others{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.2vw,30px);margin-top:22px}
+@media (max-width:1000px){.mega .row{grid-template-columns:repeat(2,minmax(0,1fr))}.comm{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.mv2,.others{grid-template-columns:minmax(0,1fr)}}
+/* ---------- responsive ---------- */
+@media (max-width:1000px){
+  .links,.nright .give{display:none}
+  .grid,.board,.deps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dcols,.about,.story .wrap,.ladies,.events{grid-template-columns:minmax(0,1fr)}
+  .beliefs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  footer .cols{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  .vdiv{display:none}
+  .brand img{height:36px}
+  .slide h1{font-size:13vw!important;white-space:normal;width:84vw;left:20px!important;top:calc(74px + 5vh)!important}
+  .cap,.conn{display:none}
+  .search{flex-wrap:wrap;height:auto;padding:8px;bottom:12vh;border-radius:22px;gap:6px}
+  .fld,.fld.wide{flex:1 1 calc(50% - 6px);height:60px;padding:0 12px}
+  .fld b{font-size:16px}
+  .fld:nth-child(3){flex-basis:100%}
+  .go-btn{width:100%;margin:0;height:46px}
+  .stays{margin-top:-6vh}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .beliefs{grid-template-columns:minmax(0,1fr)}
+  .months{grid-template-columns:repeat(3,minmax(0,1fr))}
+  footer .cols{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition-duration:.01s!important}
+}
+
+/* botón volver fijo en páginas de departamento */
+.dback{position:fixed;top:88px;left:var(--pad);z-index:45;display:inline-flex;align-items:center;gap:8px;padding:10px 18px 10px 14px;border-radius:999px;background:rgba(24,40,72,.72);color:#fff;font:500 14px/1 Jost,sans-serif;letter-spacing:.02em;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 8px 24px rgba(6,12,32,.22);border:1px solid rgba(255,255,255,.18);cursor:pointer;opacity:0;transform:translateY(-8px);pointer-events:none;transition:opacity .35s,transform .35s,background .25s}
+.dpage.open .dback{opacity:1;transform:none;pointer-events:auto}
+.dback:hover{background:var(--navy)}
+.dback .ar{font-size:18px;transition:transform .25s}.dback:hover .ar{transform:translateX(-3px)}
+@media(max-width:700px){.dback{top:82px;padding:9px 14px 9px 11px;font-size:13px}}
+
+.nright>*{flex-shrink:0;white-space:nowrap}
+@media(max-width:480px){nav.top{gap:10px}.nav-give{padding:8px 13px;font-size:13px}.nright{gap:8px}nav.top .brand img{max-width:104px}}
+
+/* videos */
+.vchips{margin-bottom:22px}
+.vgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,26px)}
+.vgrid.feat .vcard:first-child{grid-column:span 2;grid-row:span 2}
+.vcard{display:block;text-decoration:none;color:var(--ink);border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 10px 28px rgba(24,40,72,.12);transition:transform .45s var(--out),box-shadow .45s}
+.vcard:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(24,40,72,.2)}
+.vth{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--navy)}
+.vth img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s var(--out)}
+.vcard:hover .vth img{transform:scale(1.05)}
+.vth::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(12,20,46,.55))}
+.vplay{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;z-index:2;box-shadow:0 8px 24px rgba(0,0,0,.25);transition:transform .35s var(--out)}
+.vplay::before{content:"";border-left:17px solid var(--navy);border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:5px}
+.vcard:hover .vplay{transform:scale(1.1)}
+.vdur{position:absolute;right:10px;bottom:10px;z-index:2;background:rgba(0,0,0,.72);color:#fff;font-size:12px;padding:3px 7px;border-radius:5px;letter-spacing:.02em}
+.vtag{position:absolute;left:10px;top:10px;z-index:2;background:rgba(255,255,255,.9);color:var(--navy);font-size:11.5px;font-weight:600;padding:4px 9px;border-radius:20px;letter-spacing:.03em}
+.vtx{padding:14px 16px 16px}
+.vtx small{display:block;color:var(--blue);font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.vtx b{display:block;font-size:17px;line-height:1.25;margin:5px 0 4px;font-weight:600}
+.vtx span{color:var(--ink2);font-size:14px}
+.vgrid.feat .vcard:first-child .vtx b{font-size:clamp(19px,1.8vw,26px)}
+.vgrid.feat .vcard:first-child .vplay{width:78px;height:78px;margin:-39px 0 0 -39px}
+.vmore{display:flex;justify-content:center;margin-top:26px}
+.vmore a{display:inline-flex;gap:8px;align-items:center;border:1.4px solid var(--ink);border-radius:24px;padding:10px 20px;font-size:14px;text-decoration:none;color:var(--ink);transition:all .3s}
+.vmore a:hover{background:var(--ink);color:#fff}
+.vempty{color:var(--ink2);padding:18px 0}
+@media(max-width:900px){.vgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.vgrid{grid-template-columns:1fr}.vgrid.feat .vcard:first-child{grid-column:auto;grid-row:auto}}
+
+.vcard{display:flex;flex-direction:column}
+.vgrid.feat .vcard:first-child .vth{flex:1;aspect-ratio:auto;min-height:0}
+nav.top .links a,nav.top .links button{white-space:nowrap}
+@media(min-width:1001px){nav.top #menuBtn{display:none}}
+@media(min-width:1001px) and (max-width:1240px){nav.top .links{gap:18px;font-size:13.5px}nav.top .links .mm-btn,nav.top .links button{font-size:13.5px}nav.top{gap:14px}nav.top .lang{gap:8px}}
+</style>
+</head>
+<body>
+<div id="cur"></div>
+
+<nav class="top" id="nav">
+  <a class="brand" href="#inicio" id="home" aria-label="CUPC-EPUC">
+    <img class="w" id="logoW" src="assets/logo-en-blanco.png" alt="Canadian United Pentecostal Church · Église Pentecôtiste Unie Canadienne">
+    <img class="c" id="logoC" src="assets/logo-en.png" alt="">
+  </a>
+  <span class="vdiv"></span>
+  <div class="lang" id="lang"><button data-l="es">ES</button><button data-l="fr">FR</button><button data-l="en">EN</button></div>
+  <div class="links">
+    <a href="#iglesias" data-i="nIgl">Iglesias</a>
+    <a href="#nosotros" data-i="nNos">Quiénes somos</a>
+    <button class="mm-btn" id="mmBtn" aria-expanded="false"><span data-i="nMin">Ministerios</span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg></button>
+    <a href="#eventos" data-i="nEv">Eventos</a>
+    <a href="#videos" data-i="nVid">Videos</a>
+  </div>
+  <div class="nright">
+    <a class="nav-give" href="#donar" data-i="nDon">Donar</a>
+    <button class="pill" id="menuBtn" aria-label="Menú">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <span class="dot"><svg class="ico" viewBox="0 0 24 24" style="width:14px;height:14px"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg></span>
+    </button>
+  </div>
+</nav>
+
+<div class="herowrap" style="position:relative">
+<div class="mega" id="mega"><p class="hd" data-i="mmHd">Departamentos nacionales</p><div class="row" id="megaRow"></div></div>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Menú"><button class="x" id="drawerX" aria-label="Cerrar">×</button>
+  <img src="assets/logo-en.png" alt="CUPC-EPUC" style="height:44px;width:auto">
+  <h4 data-i="drSite">Sitio</h4><div id="drLinks"></div>
+  <h4 data-i="mmHd">Departamentos nacionales</h4><div id="drDeps"></div></aside>
+<header class="hero" id="inicio">
+  <div class="stack" id="stack"></div>
+  <div class="mist" id="mist"></div>
+  <div class="ctop" id="ctop"><i></i></div>
+  <div class="clouds" id="clouds"><i class="b"></i><i class="a"></i></div>
+  <div class="fade"></div>
+  <div class="rail" id="rail">
+    <div class="ring" id="r1"></div><div class="ring" id="r2"></div>
+    <div class="conn" id="conn"></div>
+    <a class="cap off" id="cap" href="#iglesias"><div class="bar"></div><div class="tx"><h3 id="capH"></h3><p id="capP"></p><span class="capgo"><span id="capGo"></span> →</span></div></a>
+  </div>
+</header>
+  <div class="search" id="search">
+    <button class="fld wide act" data-f="prov"><svg class="ico" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+      <span><b id="fProv" data-i="fProv">Canadá</b><small data-i="fProvS">Elige la provincia</small></span></button>
+    <button class="fld" data-f="city"><svg class="ico" viewBox="0 0 24 24"><path d="M4 20V9l5-4 5 4v11M14 20V12h6v8M3 20h18M8 13h2M8 16h2"/></svg>
+      <span><b id="fCity" data-i="fCity">Ciudad</b><small data-i="fCityS">Todas las ciudades</small></span></button>
+    <button class="fld" data-f="dist"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>
+      <span><b id="fDist" data-i="fDist">Distrito</b><small data-i="fDistS">Oeste, Centro o Este</small></span></button>
+    <button class="go-btn" id="go" aria-label="Buscar"><svg class="ico" viewBox="0 0 24 24"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></svg></button>
+    <div class="pop" id="pop"></div>
+  </div>
+</div>
+
+<main>
+<section class="stays wrap" id="iglesias">
+  <div class="shead">
+    <div><h2 class="t" data-i="sIglT">Iglesias cerca de ti</h2></div>
+    <button class="seeall" id="seeall" data-i="verTodas">Ver todas</button>
+  </div>
+  <div class="chips" id="chips"></div>
+  <div class="grid" id="grid"></div>
+  <p class="note" data-i="fotoNota">Fotos de referencia por provincia (Unsplash). Pendiente: una foto real de cada iglesia.</p>
+</section>
+
+<section class="blk wrap" id="nosotros">
+  <div class="about">
+    <div>
+      <h2 class="t" data-i="abT">Una iglesia que predica la verdad de la Biblia y exalta a Jesucristo</h2>
+      <p class="lead" data-i="abP1"></p>
+      <p class="lead" data-i="abP2"></p>
+      <div class="stats">
+        <div><b>40+</b><span data-i="stI">iglesias locales</span></div>
+        <div><b>7</b><span data-i="stP">provincias</span></div>
+        <div><b>3</b><span data-i="stD">distritos</span></div>
+        <div><b>1998</b><span data-i="stA">en Canadá desde</span></div>
+      </div>
+    </div>
+    <div class="pic"><img src="assets/fotos/biblia.jpg" alt="">
+      <div class="badge"><img src="assets/logo-en.png" alt="CUPC-EPUC" style="height:auto;width:100%"></div></div>
+  </div>
+  <div class="beliefs" id="beliefs"></div>
+</section>
+
+<section class="blk story" id="historia">
+  <div class="bgp"></div>
+  <div class="wrap">
+    <div>
+      <h2 class="t" data-i="hiT">Un pueblo para su nombre</h2>
+      <p data-i="hiP1"></p>
+      <p data-i="hiP2"></p>
+      <blockquote data-i="hiQ"></blockquote>
+    </div>
+    <div class="mv">
+      <div><h3 data-i="misT">Nuestra misión</h3><p data-i="misP"></p></div>
+      <div><h3 data-i="visT">Nuestra visión</h3><p data-i="visP"></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="blk wrap" id="junta">
+  <h2 class="t" data-i="juT">Junta directiva 2024–2027</h2>
+  <p class="lead" data-i="juP"></p>
+  <div class="board" id="board"></div>
+</section>
+
+<section class="blk wrap" id="ministerios" style="padding-top:0">
+  <h2 class="t" data-i="mnT">Departamentos nacionales</h2>
+  <div class="deps" id="deps"></div>
+</section>
+
+<section class="blk wrap" id="damas" style="padding-top:0">
+  <div class="ladies">
+    <div class="cover"><img src="assets/fotos/revista.jpg" alt="En tu camino"></div>
+    <div>
+      <img class="dl" src="assets/fotos/damas-logo.png" alt="Ladies Committee">
+      <h2 class="t" data-i="laT">Comité Nacional de Damas</h2>
+      <p class="lead" data-i="laP"></p>
+      <h3 class="dsub" data-i="laR">Revista «En tu camino» 2026</h3>
+      <div class="months" id="months"></div>
+    </div>
+  </div>
+</section>
+
+<section class="blk wrap" id="eventos" style="padding-top:0">
+  <div class="shead"><div><h2 class="t" data-i="evT">Eventos</h2><p class="lead" data-i="evP"></p></div></div>
+  <div class="events" id="events"></div>
+</section>
+
+<section class="blk wrap" id="videos" style="padding-top:0">
+  <div class="shead"><div><h2 class="t" data-i="viT">Videos</h2><p class="lead" data-i="viP"></p></div></div>
+  <div class="chips vchips" id="vchips"></div>
+  <div class="vgrid feat" id="vgrid"></div>
+  <div class="vmore"><a href="https://www.youtube.com/@cupc-epuc/streams" target="_blank" rel="noopener"><span data-i="viCanal">Ver todo en YouTube</span> →</a></div>
+</section>
+
+<section class="blk" id="donar" style="padding-top:0">
+  <div class="give-s"><div>
+    <div>
+      <h2 class="t" data-i="dnT">Siembra en la obra de Dios en Canadá</h2>
+      <p class="lead" data-i="dnP"></p>
+      <ul class="uses" id="uses"></ul>
+    </div>
+    <div class="etr">
+      <h3><svg class="ico" viewBox="0 0 24 24" style="width:24px;height:24px;color:var(--blue)"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg><span data-i="dnH">Dona por Interac e-Transfer</span></h3>
+      <ol id="steps"></ol>
+      <div class="mailbox"><b id="giveMail">donaciones@cupc-epuc.org</b><button id="copyGive" data-i="dnCopy">Copiar correo</button></div>
+      <small data-i="dnNote"></small>
+    </div>
+  </div></div>
+</section>
+</main>
+
+<footer>
+  <div class="cols">
+    <div><img id="logoF" src="assets/logo-en-blanco.png" alt="CUPC-EPUC"><p style="font-size:14px;max-width:36ch;margin-top:18px" data-i="ftP"></p></div>
+    <div><h4 data-i="ftI">Iglesias</h4><div id="ftProv"></div></div>
+    <div><h4 data-i="ftS">Sitio</h4>
+      <a href="#nosotros" data-i="nNos">Quiénes somos</a><a href="#historia" data-i="hiT">Historia</a><a href="#junta" data-i="ftJ">Junta directiva</a><a href="#ministerios" data-i="nMin">Ministerios</a><a href="#eventos" data-i="nEv">Eventos</a><a href="#videos" data-i="nVid">Videos</a><a href="#donar" data-i="nDon">Donar</a></div>
+    <div><h4 data-i="ftR">Redes</h4>
+      <a href="https://www.youtube.com/@cupc-epuc" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://www.instagram.com/cupc_epuc/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.facebook.com/CUPCEPUC/" target="_blank" rel="noopener">Facebook</a></div>
+  </div>
+  <div class="copy"><span>© 2026 Canadian United Pentecostal Church · Église Pentecôtiste Unie Canadienne</span><span data-i="ftC">Prototipo, versión 1</span></div>
+</footer>
+
+<div class="detail dpage" id="dpage"><button class="dback" id="dback" data-dhome="ministerios"><span class="ar">←</span><span id="dbackT">Ministerios</span></button><div id="dpin"></div></div>
+<div class="detail" id="detail"><div class="band"></div><div class="in" id="din"></div></div>
+
+<script>
+{
+/* ======================= DATA ======================= */
+const PROV = {
+  BC:{n:{es:"Columbia Británica",fr:"Colombie-Britannique",en:"British Columbia"},img:"bc"},
+  AB:{n:{es:"Alberta",fr:"Alberta",en:"Alberta"},img:"ab"},
+  SK:{n:{es:"Saskatchewan",fr:"Saskatchewan",en:"Saskatchewan"},img:"sk"},
+  MB:{n:{es:"Manitoba",fr:"Manitoba",en:"Manitoba"},img:"mb"},
+  ON:{n:{es:"Ontario",fr:"Ontario",en:"Ontario"},img:"on"},
+  QC:{n:{es:"Quebec",fr:"Québec",en:"Québec"},img:"qc"},
+  NS:{n:{es:"Nueva Escocia",fr:"Nouvelle-Écosse",en:"Nova Scotia"},img:"ns"},
+  NL:{n:{es:"Terranova y Labrador",fr:"Terre-Neuve-et-Labrador",en:"Newfoundland and Labrador"},img:"nl"}
+};
+const INTRO = {
+  BC:{en:"Ten years after the first church was established on the BC Mainland, in the city of Surrey, the work has expanded to Vancouver Island, where a thriving church now stands in Victoria. New preaching points are also being opened in Abbotsford and Nanaimo.",
+      es:"Diez años después de establecerse la primera iglesia en Surrey, la obra llegó a la isla de Vancouver, donde hoy crece una iglesia en Victoria. También se abren nuevos puntos de predicación en Abbotsford y Nanaimo.",
+      fr:"Dix ans après la fondation de la première église à Surrey, l'œuvre s'est étendue à l'île de Vancouver, où une église florissante se trouve aujourd'hui à Victoria. De nouveaux points de prédication s'ouvrent aussi à Abbotsford et Nanaimo."},
+  AB:{en:"Over two decades have passed since the first flame was lit in Edmonton. Today, the work in Alberta shines through five local ministries, each burning with a vision to reach new cities and light new fires.",
+      es:"Han pasado más de dos décadas desde que se encendió la primera llama en Edmonton. Hoy la obra en Alberta brilla en cinco ministerios locales, cada uno con la visión de alcanzar nuevas ciudades.",
+      fr:"Plus de vingt ans ont passé depuis que la première flamme s'est allumée à Edmonton. Aujourd'hui, l'œuvre en Alberta rayonne à travers cinq ministères locaux, chacun avec la vision d'atteindre de nouvelles villes."},
+  SK:{en:"The Lord's work stretches ever farther across the open prairies. In Saskatoon, a growing flame bears witness to His purpose. With vision in its heart, the mission reaches toward Regina, the capital, and to the cities that lie beyond.",
+      es:"La obra del Señor se extiende por las praderas. En Saskatoon, una llama creciente da testimonio de su propósito, y la misión mira hacia Regina, la capital, y las ciudades más allá.",
+      fr:"L'œuvre du Seigneur s'étend toujours plus loin dans les prairies. À Saskatoon, une flamme grandissante témoigne de son dessein, et la mission vise Regina, la capitale, et les villes au-delà."},
+  MB:{en:"In the heart of the prairies, the church has taken root in Winnipeg and Brandon, two congregations that carry the gospel across Manitoba and dream of reaching new communities.",
+      es:"En el corazón de las praderas, la iglesia ha echado raíces en Winnipeg y Brandon, dos congregaciones que llevan el evangelio por Manitoba y sueñan con alcanzar nuevas comunidades.",
+      fr:"Au cœur des prairies, l'église a pris racine à Winnipeg et à Brandon, deux assemblées qui portent l'Évangile à travers le Manitoba et rêvent d'atteindre de nouvelles communautés.", draft:true},
+  ON:{en:"Ontario is home to one of the earliest branches of the CUPC-EPUC (Toronto). Today, with over ten locations, the Church continues to spread the gospel through one of Canada's most influential provinces.",
+      es:"Ontario alberga una de las primeras congregaciones de la CUPC-EPUC (Toronto). Hoy, con más de diez iglesias, la obra sigue extendiendo el evangelio en una de las provincias más influyentes de Canadá.",
+      fr:"L'Ontario abrite l'une des premières assemblées de la CUPC-EPUC (Toronto). Aujourd'hui, avec plus de dix églises, l'œuvre continue de répandre l'Évangile dans l'une des provinces les plus influentes du Canada."},
+  QC:{en:"This is where it all began. The work in Canada started through the doors the Lord opened in Montréal and Longueuil. Today, Québec stands as the province with the greatest growth of the Canadian Church and more works are on the horizon.",
+      es:"Aquí comenzó todo. La obra en Canadá nació por las puertas que el Señor abrió en Montréal y Longueuil. Hoy Quebec es la provincia de mayor crecimiento de la iglesia canadiense, y vienen más obras en camino.",
+      fr:"C'est ici que tout a commencé. L'œuvre au Canada est née par les portes que le Seigneur a ouvertes à Montréal et à Longueuil. Aujourd'hui, le Québec est la province où l'Église canadienne connaît la plus forte croissance, et d'autres œuvres se dessinent."},
+  NS:{en:"Nova Scotia is home to one of the most important cities in the Atlantic provinces. Beyond Halifax, the work is reaching out, seeking to expand into neighboring provinces, into cities like Moncton (NB) and Charlottetown (PEI).",
+      es:"Nueva Escocia alberga una de las ciudades más importantes del Atlántico. Más allá de Halifax, la obra busca extenderse a provincias vecinas, a ciudades como Moncton (NB) y Charlottetown (PEI).",
+      fr:"La Nouvelle-Écosse abrite l'une des villes les plus importantes de l'Atlantique. Au-delà d'Halifax, l'œuvre cherche à s'étendre vers les provinces voisines, à Moncton (N.-B.) et Charlottetown (Î.-P.-É.)."},
+  NL:{en:"Expanding our reach to Canada's easternmost shores, the work of the gospel in Newfoundland continues to grow, reaching St. John's and surrounding communities.",
+      es:"En las costas más orientales de Canadá, la obra del evangelio en Terranova sigue creciendo y alcanza St. John's y las comunidades cercanas.",
+      fr:"Sur les rives les plus à l'est du Canada, l'œuvre de l'Évangile à Terre-Neuve continue de grandir et rejoint St. John's et les communautés voisines."}
+};
+// [prov, city, minister, roles, address, spouse, phone, email, district]
+const C = [
+ ["BC","Surrey","Francisco Ruiz","Pastor|Ordained Minister|District West Presbyter|National Sunday School Director","9012 160 St, Surrey, BC V4N 3A5","Nathaly Ruiz","902 817 9126","francisco.ruiz@cupc-epuc.org","W"],
+ ["BC","Victoria","Jimmy Jeiler Gomez","Pastor|General License","3281 Harriet Rd, Victoria, BC V8Z 3R8","Karen Villarreal","250 986 9812","jimmy.gomez@cupc-epuc.org","W"],
+ ["AB","Calgary","Moises Sara","Pastor|Ordained Minister|National President CUPC-EPUC","1603 62 Ave SE, Calgary, AB T2C 2C5","Ines Cubillos","403 473 0008 · 403 474 4055","moises.sara@cupc-epuc.org","W"],
+ ["AB","Edmonton","Giovanny Sanchez","Pastor|Ordained Minister|National Treasurer|District West Supervisor","11316 130 Ave NW, Edmonton, AB T5E 0T5","Olga Sanchez","204 596 0428","giovanny.sanchez@cupc-epuc.org","W"],
+ ["AB","Brooks","Jhon Bejarano","Preacher","5-604 Cassils Rd W, Brooks, AB T1R 0E3","Melissa Galvis","604 704 5529","jhon.bejarano@cupc-epuc.org","W"],
+ ["AB","Lethbridge","Daniel Esteves","Preacher","131 16 St N, Lethbridge, AB T1H 2Z6","Heidi Echavarria","289 500 7586","daniel.esteves@cupc-epuc.org","W"],
+ ["AB","Red Deer","Bryan Panqueva","Preacher","6315 Horn St #3, Red Deer, AB T4N 6H5","Claudia Cardona","403 505 7191","bryan.panqueva@cupc-epuc.org","W"],
+ ["SK","Saskatoon","Augusto Tarazona","Pastor","902 33rd St W, Saskatoon, SK S7L 0W6","Ingrid Valbuena","647 779 8257","augusto.tarazona@cupc-epuc.org","W"],
+ ["MB","Brandon","Arnold Valbuena","Pastor|National Youth Secretary","702 2nd Ave, Alexander, MB R0K 0A0","Liliana Hurtado","819 679 7338","arnold.valbuena@cupc-epuc.org","W"],
+ ["MB","Winnipeg","Armando Montes","Pastor","930 Winakwa Rd, Winnipeg, MB R2J 1E7","Jennifer Velez","403 890 6793","armando.montes@cupc-epuc.org","W"],
+ ["ON","Toronto","Fredy Zambrano","Pastor|Ordained Minister|Centre District Presbyter","1645 Warden Ave, Unit G2, Scarborough, ON M1R 5B3","Adriana Pineda","289 500 4449 · 289 500 8444","fredy.zambrano@cupc-epuc.org","C"],
+ ["ON","Ottawa / Gatineau","Wynn Ramírez","Pastor|Ordained Minister","307 Richmond Rd, Ottawa, ON K1Z 6X3","Pamela Torres-Larsen","416 669 3249 · 416 759 9951","wynn.ramirez@cupc-epuc.org","E"],
+ ["ON","Windsor","Jair Booder","Pastor|Ordained Minister","506 Irvine Ave, Windsor, ON N8X 2T2","Dellanira Rubiano","226 260 5070","jair.booder@cupc-epuc.org","C"],
+ ["ON","London","William Barrero","Pastor","218 Clarke Rd, London, ON N5W 5E4","Jhocelin Ruedas","226 386 5785","william.barrero@cupc-epuc.org","C"],
+ ["ON","Mississauga","Hernando Montero","Pastor|National Youth Director (Chosen Generation)","15-5155 Spectrum Way, Mississauga, ON L4W 5A1","Kathy Montero","647 831 2140","hernando.montero@cupc-epuc.org","C"],
+ ["ON","Kitchener","Jan Munoz","Pastor","11 Old Carriage Dr, Kitchener, ON N2P 1H5","Carmensa Diagama","437 983 7323","jan.munoz@cupc-epuc.org","C"],
+ ["ON","Newmarket","Juan Obando","Preacher","1260 Journey's End Circle, Unit 14, Newmarket, ON L3Y 8Z7","","450 558 6721","juandaniel.obando@cupc-epuc.org","C"],
+ ["ON","Cambridge","Hector Sabogal","Pastor|Ordained Minister","101 Ainslie St S #50, Cambridge, ON N1R 3J5","Patricia Sabogal","226 236 4630","hector.sabogal@cupc-epuc.org","C"],
+ ["ON","Cornwall","Arbey Valencia","Preacher","2264 Pitt St, Cornwall, ON K6K 1A3","Monica Montanchez","819 213 5048","arbey.valencia@cupc-epuc.org","E"],
+ ["ON","St. Catharines","David Dallos","Preacher","335 Linwell Rd, St. Catharines, ON L2N 1T6","Mercedes Blair","403 308 7874","david.dallos@cupc-epuc.org","C"],
+ ["ON","Milton","Edwin Osorio Borja","Preacher","123 Main St E, Milton, ON L9T 1N4","","438 888 1913","edwin.borja@cupc-epuc.org","C"],
+ ["ON","Brantford","Jonathan David Hernández","Preacher","62 Balfour St, Brantford, ON N3T 1J7","","226 998 0387","jonathan.hernandez@cupc-epuc.org","C"],
+ ["ON","Kingston","Oscar Javier Cedeño Rueda","Preacher","106 Pine Street, Kingston, ON","","819 345 3430","oscar.cedeno@cupc-epuc.org","C"],
+ ["QC","Montréal","Raul Orellana","Pastor|Ordained Minister|National Overseer CUPC-EPUC","8595 Boul Langelier, Montréal, QC H1P 2C6","Tania Orellana","514 431 4024","raul.orellana@cupc-epuc.org","E"],
+ ["QC","Longueuil","Andrith Calderon","Pastor|Ordained Minister","1945 Rue Ste-Hélène, Longueuil, QC J4K 3T4","Ylenia Torres-Larsen","514 712 5576","calderonsalom@cupc-epuc.org","E"],
+ ["QC","Québec","Orlando Arias","Pastor","155 Rue des Chênes Ouest, Local 210, Québec, QC G1L 1K6","Gloria Arias","418 456 3388","orlando.arias@cupc-epuc.org","E"],
+ ["QC","Sherbrooke","Carlos Espana","Pastor|Ordained Minister|National Secretary|District Centre Supervisor","3600 Rue College, Sherbrooke, QC J1M 0B8","Johanna Suarez","819 580 3417","carlos.espana@cupc-epuc.org","E"],
+ ["QC","Saint-Hyacinthe","Luis Marin","Pastor|Ordained Minister|District East Supervisor","1873 Rue des Cascades Ouest, Saint-Hyacinthe, QC J2S 3J4","Gilma Tamayo","450 502 1084","luismiguel.marin@cupc-epuc.org","E"],
+ ["QC","Trois-Rivières","Ruben Rivera","Pastor","4825 Boul des Forges #202, Trois-Rivières, QC G8Y 4Z3","Yohanna Paz","819 668 9775","ruben.rivera@cupc-epuc.org","E"],
+ ["QC","Victoriaville","Carlos Espana","Pastor","889 Rue Notre-Dame Ouest, Victoriaville, QC G6P 7L1","","819 580 3417","carlos.espana@cupc-epuc.org","E"],
+ ["QC","Laval","Augusto Pascuas","Pastor","474 Boul des Laurentides, Laval, QC H7G 2V1","Sandra Reyes","514 467 1323","augusto.pascuas@cupc-epuc.org","E"],
+ ["QC","Jonquière","Yimmer Pedraza","Pastor","3848 Rue du Roi-Georges, Jonquière, QC G7X 1S8","Gianny Mosquera","819 979 7888","yimmer.pedraza@cupc-epuc.org","E"],
+ ["QC","Joliette","Oscar Valencia","Pastor","220 Rue Lajoie Sud, Joliette, QC J6E 5L2","Nohora Velasquez","514 550 7393","oscar.valencia@cupc-epuc.org","E"],
+ ["QC","Drummondville","Elkin Martin","Pastor","2020 Boul Mercure, Drummondville, QC J2B 3P6","Marcela Castiblanco","514 601 5607","elkin.martin@cupc-epuc.org","E"],
+ ["QC","Granby","Jesus Ardila","Pastor","691 Rue Dufferin, Granby, QC J2H 0Z2","Greis Quintero","450 502 0226","jesus.ardila@cupc-epuc.org","E"],
+ ["QC","Saint-Jérôme","Emmanuel Benavides","Pastor","327 Rue St-Georges, Saint-Jérôme, QC J7Z 5A2","Leidy Velasquez","438 503 3833","emmanuel.benavides@cupc-epuc.org","E"],
+ ["QC","Rimouski","Sebastian Cruz","Preacher|National Youth Treasurer","180 Av de la Cathédrale, Rimouski, QC G5L 5H9","Daniela Booder","450 513 3061","sebastian.cruz@cupc-epuc.org","E"],
+ ["QC","Sainte-Marie","Breyner Silva","Preacher","280 Av Saint-Jean, Local B, Sainte-Marie, QC G6E 2C8","Jessica Alexandra","581 459 1202","breyner.silva@cupc-epuc.org","E"],
+ ["QC","Saint-Georges","Orlando Arias","Pastor|Local Leader: Isaac Bonilla","2640 Bd Dionne, Saint-Georges, QC G5Y 3X8","Johanna Rodríguez","418 209 6226","saint-georges@cupc-epuc.org","E"],
+ ["NS","Halifax","Jose Pena","Preacher","20 Gesner St, Halifax, NS B3N 2Y2","Maira Cardena","450 888 7790","calet.pena@cupc-epuc.org","E"]
+].map((r,i)=>({i,prov:r[0],city:r[1],min:r[2],roles:r[3].split("|"),addr:r[4],sp:r[5],tel:r[6],mail:r[7],d:r[8],
+  slug:r[1].normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/-$/,"")}));
+
+const ROLE = {
+ "Pastor":{es:"Pastor",fr:"Pasteur"},"Ordained Minister":{es:"Ministro ordenado",fr:"Ministre ordonné"},"Preacher":{es:"Predicador",fr:"Prédicateur"},
+ "General License":{es:"Licencia general",fr:"Licence générale"},"District West Presbyter":{es:"Presbítero, Distrito Oeste",fr:"Presbytre, district Ouest"},
+ "National Sunday School Director":{es:"Director nacional de Escuela Dominical",fr:"Directeur national de l'École du dimanche"},
+ "National President CUPC-EPUC":{es:"Presidente nacional CUPC-EPUC",fr:"Président national CUPC-EPUC"},"National Treasurer":{es:"Tesorero nacional",fr:"Trésorier national"},
+ "District West Supervisor":{es:"Supervisor, Distrito Oeste",fr:"Superviseur, district Ouest"},"National Youth Secretary":{es:"Secretario nacional de Jóvenes",fr:"Secrétaire national de la Jeunesse"},
+ "Centre District Presbyter":{es:"Presbítero, Distrito Centro",fr:"Presbytre, district Centre"},"National Youth Director (Chosen Generation)":{es:"Director nacional de Jóvenes (Generación Escogida)",fr:"Directeur national de la Jeunesse (Génération élue)"},
+ "National Overseer CUPC-EPUC":{es:"Superintendente nacional CUPC-EPUC",fr:"Surintendant national CUPC-EPUC"},"National Secretary":{es:"Secretario nacional",fr:"Secrétaire national"},
+ "District Centre Supervisor":{es:"Supervisor, Distrito Centro",fr:"Superviseur, district Centre"},"District East Supervisor":{es:"Supervisor, Distrito Este",fr:"Superviseur, district Est"},
+ "National Youth Treasurer":{es:"Tesorero nacional de Jóvenes",fr:"Trésorier national de la Jeunesse"},"Local Leader: Isaac Bonilla":{es:"Líder local: Isaac Bonilla",fr:"Leader local : Isaac Bonilla"}
+};
+const DIST = {W:{es:"Distrito Oeste",fr:"District Ouest",en:"West District"},C:{es:"Distrito Centro",fr:"District Centre",en:"Centre District"},E:{es:"Distrito Este",fr:"District Est",en:"East District"}};
+
+const T = {
+es:{capGo:["Ver iglesias","Conoce quiénes somos","Lee nuestra historia"],nDon:"Donar",dnT:"Siembra en la obra de Dios en Canadá",dnP:"Tus ofrendas sostienen la predicación del evangelio de costa a costa. Cada aporte ayuda a abrir nuevas obras, formar a la próxima generación y servir a las familias de nuestras iglesias.",dnUses:["Misiones y apertura de nuevas iglesias","Convención y eventos nacionales","Jóvenes, Escuela Dominical, Damas y Medios","Apoyo a pastores e iglesias locales"],dnH:"Dona por Interac e-Transfer",dnSteps:["Entra a la banca en línea de tu banco y elige Interac e-Transfer.","Envía tu donación a este correo:","En el mensaje escribe tu nombre completo y el destino de tu ofrenda (por ejemplo: Misiones)."],dnCopy:"Copiar correo",dnCopied:"¡Copiado!",dnNote:"Gracias por tu generosidad. «Dios ama al dador alegre». 2 Corintios 9:7",nIgl:"Iglesias",nNos:"Quiénes somos",nMin:"Ministerios",nEv:"Eventos",nDam:"Damas",
+ fProv:"Canadá",fProvS:"Elige la provincia",fCity:"Ciudad",fCityS:"Todas las ciudades",fDist:"Distrito",fDistS:"Oeste, Centro o Este",
+ todas:"Todas",todasC:"Todas las ciudades",todosD:"Todos los distritos",iglesias:"iglesias",
+ slides:[["De costa","a costa"],["Levántate","y resplandece"],["Un pueblo","para su nombre"]],
+ caps:[["Encuentra una iglesia","Más de 40 congregaciones en 7 provincias, de Victoria a Halifax."],["Lema 2026","«Levántate, resplandece; porque ha venido tu luz». Isaías 60:1"],["Nuestra historia","Desde Montréal, un clamor misionero que hoy alcanza todo Canadá."]],
+ sIglT:"Iglesias cerca de ti",verTodas:"Ver todas",verMenos:"Ver menos",fotoNota:"Fotos de referencia por provincia (Unsplash). Pendiente: una foto real de cada iglesia.",
+ nlEmpty:"La obra en Terranova está creciendo. Pronto publicaremos aquí los datos de la congregación.",
+ abT:"Una iglesia que predica la verdad de la Biblia y exalta a Jesucristo",
+ abP1:"Creemos que Jesucristo es Dios y el Salvador de toda la humanidad. Movidos por la necesidad del mundo de conocerle, llevamos el evangelio a más de siete provincias a través de una red creciente de más de 40 iglesias locales.",
+ abP2:"La Iglesia Pentecostal Unida Canadiense es una organización autónoma y sin fines de lucro, de carácter pentecostal unicitario, establecida en Canadá desde 1998.",
+ stI:"iglesias locales",stP:"provincias",stD:"distritos",stA:"en Canadá desde",
+ bel:[["Un solo Dios","Creemos que Jesús es el único y sabio Dios."],["Bautismo en el nombre de Jesús","Por inmersión, para quienes se han arrepentido y apartado del pecado."],["El Espíritu Santo","Creemos en el bautismo del Espíritu Santo con la evidencia de hablar en otras lenguas."],["La Gran Comisión","Proclamar el evangelio y guardar la pureza del mensaje y de la doctrina bíblica."]],
+ hiT:"Un pueblo para su nombre",
+ hiP1:"Las raíces importan. El mensaje que salió de Canadá hacia Sudamérica, con hombres y mujeres que dieron su vida para servir a Dios, regresó una vez más a estas tierras.",
+ hiP2:"El misionero Verner Larsen, al volver al país que lo había enviado, se instaló en Montreal. Su último clamor fue:",
+ hiQ:"«Un pueblo para tu nombre en la provincia de Quebec». Hoy vemos la respuesta de Dios en todo el país.",
+ misT:"Nuestra misión",misP:"Edificar, formar y moldear un pueblo con todas las implicaciones del nombre de Jesús, en doctrina y conducta, hasta llegar a la imagen de Cristo.",
+ visT:"Nuestra visión",visP:"Alcanzar a todas las naciones presentes en este país, incluidos los pueblos nativos y todos los que hablan sus idiomas oficiales. La iglesia son los salvos del lugar donde ella se desarrolla.",
+ juT:"Junta directiva 2024–2027",juP:"La Junta Directiva Nacional es el órgano representativo de la iglesia. Vela por el cumplimiento de los estatutos y disposiciones de la organización.",
+ board:["Presidente","Secretario","Tesorero","Director consultor · Director de Misiones Foráneas IPUL"],
+ mnT:"Departamentos nacionales",
+ deps:[["Jóvenes · Generación Escogida","Edificar a los jóvenes para la gloria de Dios, convencidos de que somos una generación escogida."],["Niños · Escuela Dominical","Enseñar a los niños su valor como piedras preciosas para el Reino de Dios."],["Medios","Departamento nacional de apoyo y orientación en herramientas audiovisuales."],["Damas · Ladies in Him","Formar vidas en el propósito divino de Dios para la mujer y la familia en Cristo Jesús."]],
+ laT:"Comité Nacional de Damas",laP:"Coordina, fortalece y promueve el ministerio femenino en todo el país, apoyando el crecimiento espiritual, la unidad y el desarrollo integral de las mujeres con un espíritu de servicio, liderazgo y compromiso cristiano.",
+ laR:"Revista «En tu camino» 2026",prox:"Pronto",
+ meses:["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"],
+ evT:"Eventos",evP:"Los eventos de 2026 se publicarán aquí. Mientras tanto, revive la Convención y el Seminario de 2025.",
+ conv:"Convención Nacional e Internacional",sem:"Seminario Pastoral «Ministerios Fructíferos»",pasado:"Evento pasado · 2025",
+ sab:"Sáb",dom:"Dom",dirige:"Dirige",predica:"Predica",hotel:"Reservas de hotel (PDF)",temas:"Temas (PDF)",asam:"Asamblea de Pastores",
+ conS:["Culto de apertura","Culto de damas","Culto de la noche","Escuela dominical y alabanza","Culto de jóvenes","Culto de clausura"],
+ audios:"Audios del seminario",f1:"9 y 10 de agosto de 2025",f2:"11 y 12 de agosto de 2025",
+ ftP:"Una iglesia comprometida con predicar la verdad de la Biblia y exaltar a Jesucristo, de costa a costa.",ftI:"Iglesias",ftS:"Sitio",ftR:"Redes",ftJ:"Junta directiva",ftC:"Prototipo, versión 1",
+ inicio:"Inicio",crIgl:"Iglesias",pastor:"Pastor",predicador:"Predicador",esposa:"Esposa",sobre:"La obra en",visita:"Planifica tu visita",llegar:"Cómo llegar",escribir:"Escribir",enviado:"Correo copiado",
+ dir:"Dirección",tel:"Teléfono",mail:"Correo",otras:"Otras iglesias en",masIgl:"iglesias",enDist:"iglesias en el",deps2:"Departamentos nacionales",
+ horario:"Horarios de culto: por confirmar",draft:"Texto provisional, por confirmar"},
+fr:{capGo:["Voir les églises","Qui sommes-nous","Lire notre histoire"],nDon:"Donner",dnT:"Semez dans l'œuvre de Dieu au Canada",dnP:"Vos offrandes soutiennent l'annonce de l'Évangile d'un océan à l'autre. Chaque don aide à ouvrir de nouvelles œuvres, à former la prochaine génération et à servir les familles de nos églises.",dnUses:["Missions et implantation de nouvelles églises","Convention et événements nationaux","Jeunesse, École du dimanche, Dames et Médias","Soutien aux pasteurs et aux églises locales"],dnH:"Donnez par virement Interac",dnSteps:["Ouvrez les services bancaires en ligne de votre banque et choisissez Virement Interac.","Envoyez votre don à cette adresse :","Dans le message, indiquez votre nom complet et la destination de votre offrande (par exemple : Missions)."],dnCopy:"Copier l'adresse",dnCopied:"Copié !",dnNote:"Merci pour votre générosité. « Dieu aime celui qui donne avec joie. » 2 Corinthiens 9.7",nIgl:"Églises",nNos:"Qui sommes-nous",nMin:"Ministères",nEv:"Événements",nDam:"Dames",
+ fProv:"Canada",fProvS:"Choisissez la province",fCity:"Ville",fCityS:"Toutes les villes",fDist:"District",fDistS:"Ouest, Centre ou Est",
+ todas:"Toutes",todasC:"Toutes les villes",todosD:"Tous les districts",iglesias:"églises",
+ slides:[["D'un océan","à l'autre"],["Lève-toi","et brille"],["Un peuple","pour son nom"]],
+ caps:[["Trouver une église","Plus de 40 assemblées dans 7 provinces, de Victoria à Halifax."],["Devise 2026","« Lève-toi, sois éclairée, car ta lumière arrive. » Ésaïe 60.1"],["Notre histoire","De Montréal, un cri missionnaire qui rejoint aujourd'hui tout le Canada."]],
+ sIglT:"Églises près de chez vous",verTodas:"Tout voir",verMenos:"Voir moins",fotoNota:"Photos de référence par province (Unsplash). À venir : une vraie photo de chaque église.",
+ nlEmpty:"L'œuvre à Terre-Neuve grandit. Les coordonnées de l'assemblée seront bientôt publiées ici.",
+ abT:"Une Église qui prêche la vérité de la Bible et exalte Jésus-Christ",
+ abP1:"Nous croyons que Jésus-Christ est Dieu et le Sauveur de toute l'humanité. Portés par le besoin du monde de le connaître, nous annonçons l'Évangile dans plus de sept provinces grâce à un réseau grandissant de plus de 40 églises locales.",
+ abP2:"L'Église Pentecôtiste Unie Canadienne est un organisme autonome sans but lucratif, de caractère pentecôtiste unitaire, établi au Canada depuis 1998.",
+ stI:"églises locales",stP:"provinces",stD:"districts",stA:"au Canada depuis",
+ bel:[["Un seul Dieu","Nous croyons que Jésus est le seul Dieu sage."],["Baptême au nom de Jésus","Par immersion, pour ceux qui se sont repentis et détournés du péché."],["Le Saint-Esprit","Nous croyons au baptême du Saint-Esprit, avec le parler en d'autres langues pour signe."],["La Grande Mission","Proclamer l'Évangile et garder la pureté du message et de la doctrine biblique."]],
+ hiT:"Un peuple pour son nom",
+ hiP1:"Les racines comptent. Le message parti du Canada vers l'Amérique du Sud, porté par des hommes et des femmes qui ont donné leur vie pour servir Dieu, est revenu sur ces terres.",
+ hiP2:"Le missionnaire Verner Larsen, de retour au pays qui l'avait envoyé, s'est installé à Montréal. Son dernier cri fut :",
+ hiQ:"« Un peuple pour ton nom dans la province de Québec. » Aujourd'hui, nous voyons la réponse de Dieu dans tout le pays.",
+ misT:"Notre mission",misP:"Édifier, former et façonner un peuple portant toutes les implications du nom de Jésus, en doctrine et en conduite, jusqu'à l'image de Christ.",
+ visT:"Notre vision",visP:"Atteindre toutes les nations présentes dans ce pays, y compris les peuples autochtones et tous ceux qui parlent ses langues officielles. L'Église, ce sont les sauvés du lieu où elle grandit.",
+ juT:"Conseil d'administration 2024–2027",juP:"Le Conseil d'administration national est l'organe représentatif de l'Église. Il veille au respect des statuts et des dispositions de l'organisation.",
+ board:["Président","Secrétaire","Trésorier","Directeur-conseil · Directeur des Missions étrangères IPUL"],
+ mnT:"Départements nationaux",
+ deps:[["Jeunesse · Génération élue","Édifier les jeunes pour la gloire de Dieu, convaincus que nous sommes une génération élue."],["Enfants · École du dimanche","Enseigner aux enfants leur valeur de pierres précieuses pour le Royaume de Dieu."],["Médias","Département national de soutien et d'accompagnement en outils audiovisuels."],["Dames · Ladies in Him","Façonner des vies selon le dessein de Dieu pour la femme et la famille en Jésus-Christ."]],
+ laT:"Comité national des Dames",laP:"Il coordonne, fortifie et promeut le ministère féminin dans tout le pays, en soutenant la croissance spirituelle, l'unité et le développement des femmes dans un esprit de service, de leadership et d'engagement chrétien.",
+ laR:"Revue « En tu camino » 2026",prox:"Bientôt",
+ meses:["Janvier","Février","Mars","Avril","Mai","Juin","Juillet","Août","Septembre","Octobre","Novembre","Décembre"],
+ evT:"Événements",evP:"Les événements 2026 seront publiés ici. En attendant, revivez la Convention et le Séminaire 2025.",
+ conv:"Convention nationale et internationale",sem:"Séminaire pastoral « Ministères fructueux »",pasado:"Événement passé · 2025",
+ sab:"Sam",dom:"Dim",dirige:"Dirige",predica:"Prêche",hotel:"Réservations d'hôtel (PDF)",temas:"Thèmes (PDF)",asam:"Assemblée des pasteurs",
+ conS:["Culte d'ouverture","Culte des dames","Culte du soir","École du dimanche et louange","Culte de la jeunesse","Culte de clôture"],
+ audios:"Audios du séminaire",f1:"9 et 10 août 2025",f2:"11 et 12 août 2025",
+ ftP:"Une Église engagée à prêcher la vérité de la Bible et à exalter Jésus-Christ, d'un océan à l'autre.",ftI:"Églises",ftS:"Site",ftR:"Réseaux",ftJ:"Conseil d'administration",ftC:"Prototype, version 1",
+ inicio:"Accueil",crIgl:"Églises",pastor:"Pasteur",predicador:"Prédicateur",esposa:"Épouse",sobre:"L'œuvre en",visita:"Planifiez votre visite",llegar:"Itinéraire",escribir:"Écrire",enviado:"Courriel copié",
+ dir:"Adresse",tel:"Téléphone",mail:"Courriel",otras:"Autres églises en",masIgl:"églises",enDist:"églises dans le",deps2:"Départements nationaux",
+ horario:"Heures des cultes : à confirmer",draft:"Texte provisoire, à confirmer"},
+en:{capGo:["See churches","Who we are","Read our story"],nDon:"Give",dnT:"Sow into God's work in Canada",dnP:"Your offerings sustain the preaching of the gospel from sea to sea. Every gift helps open new works, train the next generation and serve the families of our churches.",dnUses:["Missions and new church plants","Convention and national events","Youth, Sunday School, Ladies and Media","Support for pastors and local churches"],dnH:"Give by Interac e-Transfer",dnSteps:["Open your bank's online banking and choose Interac e-Transfer.","Send your donation to this email:","In the message, write your full name and where your gift should go (for example: Missions)."],dnCopy:"Copy email",dnCopied:"Copied!",dnNote:"Thank you for your generosity. “God loves a cheerful giver.” 2 Corinthians 9:7",nIgl:"Churches",nNos:"About us",nMin:"Ministries",nEv:"Events",nDam:"Ladies",
+ fProv:"Canada",fProvS:"Choose the province",fCity:"City",fCityS:"All cities",fDist:"District",fDistS:"West, Centre or East",
+ todas:"All",todasC:"All cities",todosD:"All districts",iglesias:"churches",
+ slides:[["From sea","to sea"],["Arise","and shine"],["A people","for His name"]],
+ caps:[["Find a church","More than 40 congregations in 7 provinces, from Victoria to Halifax."],["2026 theme","“Arise, shine; for thy light is come.” Isaiah 60:1"],["Our story","From Montréal, a missionary's prayer now reaching all of Canada."]],
+ sIglT:"Churches near you",verTodas:"See all",verMenos:"See less",fotoNota:"Reference photos by province (Unsplash). To do: a real photo of each church.",
+ nlEmpty:"The work in Newfoundland is growing. The congregation's details will be published here soon.",
+ abT:"A church that preaches the truth of the Bible and exalts Jesus Christ",
+ abP1:"We believe Jesus Christ is God and the Saviour of all humanity. Driven by the world's need to know Him, we spread the gospel across more than seven provinces through a growing network of over 40 local churches.",
+ abP2:"The Canadian United Pentecostal Church is an autonomous, non-profit organization with a Oneness Pentecostal character, established in Canada since 1998.",
+ stI:"local churches",stP:"provinces",stD:"districts",stA:"in Canada since",
+ bel:[["One God","We believe that Jesus is the only wise God."],["Baptism in Jesus' name","By immersion, for those who have repented and turned from sin."],["The Holy Spirit","We believe in the baptism of the Holy Spirit, with speaking in other tongues as the evidence."],["The Great Commission","Proclaiming the gospel and keeping the purity of the message and of biblical doctrine."]],
+ hiT:"A people for His name",
+ hiP1:"Roots matter. The message that went from Canada to South America, carried by men and women who gave their lives to serve God, has come back to these lands.",
+ hiP2:"Missionary Verner Larsen, back in the country that had sent him, settled in Montréal. His last prayer was:",
+ hiQ:"“A people for Your name in the province of Québec.” Today we see God's answer across the whole country.",
+ misT:"Our mission",misP:"To build, train and shape a people with all that the name of Jesus implies, in doctrine and conduct, until we reach the image of Christ.",
+ visT:"Our vision",visP:"To reach every nation present in this country, including Indigenous peoples and all who speak its official languages. The church is the saved of the place where it grows.",
+ juT:"Board of Directors 2024–2027",juP:"The National Board of Directors is the church's representative body. It ensures compliance with the statutes and provisions of the organization.",
+ board:["President","Secretary","Treasurer","Advisory Director · Foreign Missions Director IPUL"],
+ mnT:"National departments",
+ deps:[["Youth · Chosen Generation","Building up young people for the glory of God, convinced that we are a chosen generation."],["Children · Sunday School","Teaching children their worth as precious stones for the Kingdom of God."],["Media","National department of support and guidance for audiovisual tools."],["Ladies in Him","Shaping lives through God's divine purpose for women and families in Jesus Christ."]],
+ laT:"National Ladies Committee",laP:"It coordinates, strengthens and promotes women's ministry across the country, supporting spiritual growth, unity and the whole development of women in a spirit of service, leadership and Christian commitment.",
+ laR:"“En tu camino” magazine 2026",prox:"Soon",
+ meses:["January","February","March","April","May","June","July","August","September","October","November","December"],
+ evT:"Events",evP:"2026 events will be posted here. Meanwhile, revisit the 2025 Convention and Seminar.",
+ conv:"National & International Convention",sem:"Pastoral Seminar “Fruitful Ministries”",pasado:"Past event · 2025",
+ sab:"Sat",dom:"Sun",dirige:"Leads",predica:"Preaches",hotel:"Hotel reservations (PDF)",temas:"Topics (PDF)",asam:"Pastors' Assembly",
+ conS:["Opening service","Ladies' service","Night service","Sunday School & worship","Youth service","Closing service"],
+ audios:"Seminar audio",f1:"August 9–10, 2025",f2:"August 11–12, 2025",
+ ftP:"A church committed to preaching the truth of the Bible and exalting Jesus Christ, from sea to sea.",ftI:"Churches",ftS:"Site",ftR:"Social",ftJ:"Board of Directors",ftC:"Prototype, version 1",
+ inicio:"Home",crIgl:"Churches",pastor:"Pastor",predicador:"Preacher",esposa:"Wife",sobre:"The work in",visita:"Plan your visit",llegar:"Directions",escribir:"Email",enviado:"Email copied",
+ dir:"Address",tel:"Phone",mail:"Email",otras:"Other churches in",masIgl:"churches",enDist:"churches in the",deps2:"National departments",
+ horario:"Service times: to be confirmed",draft:"Draft text, to be confirmed"}
+};
+
+const SLIDES = [
+ {ph:"assets/fotos/hero1.jpg",pos:"center 55%",th:"assets/fotos/th1.jpg"},
+ {ph:"assets/fotos/hero2.jpg",pos:"center 60%",th:"assets/fotos/th2.jpg"},
+ {ph:"assets/fotos/hero3.jpg",pos:"center 45%",th:"assets/fotos/th3.jpg"}
+];
+const BOARD = [["Moises Sara","junta1"],["Carlos Espana","junta2"],["Giovanny Sanchez","junta3"],["Juan Monsalve","junta4"]];
+const DEPIMG = ["dep-jovenes","dep-ninos","dep-medios","dep-damas"];
+const MAG = ["2026/02/En-tu-Camino-Enero.pdf","2026/02/En-tu-Camino-Febrero.pdf","2026/10/Marzo.pdf","2026/10/Abril.pdf","2026/10/Mayo.pdf","2026/10/Junio.pdf","2026/10/Julio.pdf","2026/10/Agosto.pdf","2026/10/Septiembre.pdf","2026/10/Octubre.pdf","",""];
+const CONV = [["sab","10:00","Fredy Zambrano","Moises Sara"],["sab","14:00","Olga Sanchez","Carlos Gomez"],["sab","18:00","Luis Marin","Hector Betancur"],["dom","10:00","Carlos Espana","Jenner Puentes"],["dom","14:00","Hernando Montero","Juan Monsalve"],["dom","18:00","Giovanny Sanchez","Alvaro Torres"]];
+const AUD = [["El llamado ministerial","Álvaro Torres","1-Alvaro-T-Seminario-Day-1-FINAL.mp3"],["Principios de multiplicación","Héctor Betancur","1-Hector-B-Seminario-2025-Day-1-FINAL.mp3"],["La madurez del ministro","Juan Carlos Monsalve","3-Juan-M-Seminario-2025-Day-1-FINAL.mp3"],["La permanencia del llamado","Álvaro Torres","2-Alvaro-T-Seminario-2025-Day-2-FINAL.mp3"],["Principios de fructificación","Héctor Betancur","2-Hector-B-Seminario-2025-Day-2-FINAL.mp3"]];
+const FEATURED = ["montreal","toronto","calgary","surrey","halifax","winnipeg","saskatoon","ottawa-gatineau"];
+
+/* ======================= HELPERS ======================= */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const IC = {
+ pin:'<svg class="ico" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
+ heart:'<svg class="ico" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-9.2-9.3C1.6 7.3 4 4 7.3 4c2 0 3.5 1.1 4.7 2.7C13.2 5.1 14.7 4 16.7 4 20 4 22.4 7.3 21.2 10.7 19.5 15.4 12 20 12 20z"/></svg>',
+ tel:'<svg class="ico" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>',
+ mail:'<svg class="ico" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
+ globe:'<svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>',
+ clock:'<svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+ book:'<svg class="ico" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 5v16M8 7h7"/></svg>',
+ drop:'<svg class="ico" viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg>',
+ flame:'<svg class="ico" viewBox="0 0 24 24"><path d="M12 21c4 0 7-2.8 7-6.7 0-4.3-3.4-6.3-4.6-10.3-2.4 2-3.4 4.3-3.2 6.6C9.8 9.6 9 8.4 8.8 7 6.3 9.3 5 11.6 5 14.3 5 18.2 8 21 12 21z"/></svg>',
+ send:'<svg class="ico" viewBox="0 0 24 24"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></svg>',
+ youth:'<svg class="ico" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M14.5 14.6c3.6-.6 6.5 1.6 6.5 5.4"/></svg>',
+ kids:'<svg class="ico" viewBox="0 0 24 24"><path d="M12 3 4 8l8 5 8-5zM4 8v8l8 5 8-5V8"/></svg>',
+ media:'<svg class="ico" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg>',
+ ladies:'<svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 21c.8-4 3.6-6 7-6s6.2 2 7 6"/></svg>'
+};
+let lang = "es";
+try{ lang = localStorage.getItem("cupc-lang") || "es" }catch(e){}
+const t = k => T[lang][k] ?? T.es[k];
+const pn = p => PROV[p].n[lang];
+const roleTx = r => lang==="en" ? r : (ROLE[r]?.[lang] || r);
+const initials = n => n.split(" ").filter(Boolean).slice(0,2).map(w=>w[0]).join("");
+const img = p => `assets/fotos/${PROV[p].img}.jpg`;
+const POS = ["center","30% 50%","70% 50%","50% 30%","50% 70%","20% 40%","80% 60%"];
+
+/* ======================= CURSOR ======================= */
+const cur = $("#cur");
+if (matchMedia("(hover:hover) and (pointer:fine)").matches){
+  document.documentElement.classList.add("cur");
+  addEventListener("pointermove",e=>{cur.style.transform=`translate(${e.clientX}px,${e.clientY}px)`;
+    cur.classList.toggle("hov",!!e.target.closest("a,button,.card,.thumb,.fld,.dthumbs div"))});
+  addEventListener("pointerdown",()=>cur.classList.add("down"));
+  addEventListener("pointerup",()=>cur.classList.remove("down"));
+}
+
+/* ======================= HERO ======================= */
+const stack = $("#stack"), rail = $("#rail"), hero = $(".hero");
+let cur_i = 0, busy = false, liveStart = performance.now(), px = 0, py = 0;
+function buildSlides(){
+  stack.innerHTML = SLIDES.map((s,i)=>`<div class="slide" data-i="${i}" style="z-index:${i===cur_i?2:1};visibility:${i===cur_i?"visible":"hidden"}">
+    <div class="ph" style="background-image:url(${s.ph});background-position:${s.pos}"></div><div class="tint"></div>
+    <h1 >${t("slides")[i].map(l=>`<span class="ln">${l.split(" ").map(w=>`<span class="w">${esc(w)}</span>`).join("")}</span>`).join("")}</h1></div>`).join("");
+  let k=0; stack.querySelectorAll(".w").forEach(w=>{ w.style.transitionDelay = (k++%5)*90+"ms" });
+}
+const thumbs = SLIDES.map((s,i)=>{const d=document.createElement("button");d.className="thumb";d.style.backgroundImage=`url(${s.th})`;d.setAttribute("aria-label",`Diapositiva ${i+1}`);d.onclick=()=>{ if(i===cur_i) document.getElementById(ANCH[i])?.scrollIntoView({behavior:"smooth"}); else goTo(i); };rail.appendChild(d);return d});
+const ANCH = ["iglesias","nosotros","historia"];
+const orderFor = c => [(c+1)%3,(c+2)%3,c];
+function layoutRail(){
+  const vw = innerWidth, H = hero.offsetHeight, small = vw<=640;
+  const A = Math.min(190,Math.max(small?84:96,.113*vw)), I = Math.min(92,Math.max(46,.054*vw)), G = Math.max(8,.009*vw);
+  const cx = small ? vw*.82 : vw*.855; let y = 74 + .12*H; let ac;
+  orderFor(cur_i).forEach(i=>{const s = i===cur_i?A:I; const el=thumbs[i];
+    Object.assign(el.style,{width:s+"px",height:s+"px",top:y+"px",left:(cx-s/2)+"px"}); el.classList.toggle("on",i===cur_i);
+    if(i===cur_i) ac = y + s/2; y += s+G; });
+  [["#r1",A/2+.05*vw],["#r2",A/2+.108*vw]].forEach(([id,r])=>Object.assign($(id).style,{width:2*r+"px",height:2*r+"px",left:(cx-r)+"px",top:(ac-r)+"px"}));
+  const cw = Math.max(40,.047*vw), cr = cx - A/2 - .008*vw;
+  Object.assign($("#conn").style,{width:cw+"px",left:(cr-cw)+"px",top:(ac-1.5)+"px"});
+  const cap=$("#cap"); cap.style.top = ac+"px"; cap.style.left = "auto"; cap.style.right = (vw - (cr-cw-16))+"px"; placeCap();
+}
+
+const BASE = 7.4;
+function fitTitles(){
+  const vw = innerWidth, small = vw<=640;
+  const A = Math.min(190,Math.max(96,.113*vw)), lim = vw*.855 - A/2 - .1*vw;
+  stack.querySelectorAll(".slide h1").forEach(h1=>{
+    if(small){ h1.style.fontSize=""; return }
+    h1.style.fontSize = BASE+"vw"; const w = h1.offsetWidth, avail = lim - h1.offsetLeft;
+    if(w > avail) h1.style.fontSize = (BASE*avail/w).toFixed(2)+"vw";
+  });
+  placeCap();
+}
+function placeCap(){
+  const cap = $("#cap"), conn = $("#conn"), h1 = stack.children[cur_i]?.querySelector("h1");
+  if(!h1 || innerWidth<=640) return;
+  const ac = parseFloat(conn.style.top)+1.5, ch = cap.offsetHeight, cw = cap.offsetWidth;
+  const capLeft = innerWidth - parseFloat(cap.style.right) - cw;
+  const tb = h1.offsetTop + h1.offsetHeight, tr = h1.offsetLeft + h1.offsetWidth;
+  let top = ac;
+  cap.style.top = top + "px";
+  conn.style.opacity = Math.abs(top-ac) > 4 ? 0 : 1;
+}
+function setCap(){ const c=t("caps")[cur_i]; $("#capH").textContent=c[0]; $("#capP").textContent=c[1]; $("#capGo").textContent=t("capGo")[cur_i]; $("#cap").href="#"+ANCH[cur_i]; placeCap(); }
+const eio = x => x<.5 ? 4*x*x*x : 1-((-2*x+2)**3)/2;
+function goTo(n){
+  if(busy||n===cur_i) return; busy=true; clearTimeout(auto);
+  const slides = stack.children, out = slides[cur_i], inc = slides[n], oph = out.querySelector(".ph"), iph = inc.querySelector(".ph");
+  inc.style.visibility="visible"; inc.style.zIndex=3; out.style.zIndex=2;
+  inc.querySelectorAll(".w").forEach(w=>w.style.transition="none");
+  const prev = cur_i; cur_i = n; layoutRail(); $("#conn").classList.add("off"); $("#cap").classList.add("off");
+  setTimeout(()=>{ setCap(); $("#conn").classList.remove("off"); $("#cap").classList.remove("off"); },650);
+  const mist = $("#mist"), t0 = performance.now(), D = 1250;
+  (function step(now){
+    const raw = Math.min(1,(now-t0)/D), p = eio(raw), e = p*135;
+    const m = `linear-gradient(to left,#000 0%,#000 ${e-35}%,rgba(0,0,0,.6) ${e-17.5}%,transparent ${e}%)`;
+    inc.style.webkitMaskImage = inc.style.maskImage = m;
+    iph.style.transform = `translateX(${2-2*p}%) scale(${1.12-.08*p})`;
+    oph.style.transform = `translateX(${-2*p}%) scale(${1.04+.05*p})`;
+    mist.style.left = `calc(${100 - e + 17}% - 17vw)`; mist.style.opacity = .95*Math.sin(Math.PI*raw);
+    if(raw<1) requestAnimationFrame(step); else {
+      inc.style.webkitMaskImage = inc.style.maskImage = "none"; out.style.visibility="hidden"; out.style.zIndex=1; inc.style.zIndex=2;
+      oph.style.transform="scale(1.04)"; mist.style.opacity=0; liveStart=performance.now(); busy=false; schedule();
+    }
+  })(t0);
+}
+let auto; const schedule = () => { clearTimeout(auto); auto = setTimeout(()=>goTo((cur_i+1)%3),5200) };
+// ken burns + parallax
+addEventListener("pointermove",e=>{px=(e.clientX/innerWidth-.5);py=(e.clientY/innerHeight-.5)});
+(function kb(now){
+  if(!busy){ const ph = stack.children[cur_i]?.querySelector(".ph"); if(ph){const s=1.04+Math.min(12,(now-liveStart)/1000)*.0035;
+    ph.style.transform=`translate(${-px*1.2}%,${-py*1}%) scale(${s})`;} }
+  requestAnimationFrame(kb);
+})(performance.now());
+// scroll choreography
+const nav=$("#nav"), clouds=$("#clouds"), ctop=$("#ctop");
+function onScroll(){
+  const y = scrollY, vh = innerHeight;
+  nav.classList.toggle("solid", y > vh*.3 || $("#detail").classList.contains("open") || $("#dpage").classList.contains("open") || $("#mega").classList.contains("open"));
+  if(y < vh*1.3){
+    stack.style.transform=`translateY(${y*.42}px)`;
+    clouds.style.transform=`translateY(${-y*.38}px) scale(${1+.35*y/vh})`;
+    ctop.style.opacity = Math.min(1,y/(.45*vh)); ctop.style.transform=`translateY(${-y*.2}px)`;
+    rail.style.transform=`translateY(${y*.2}px)`; rail.style.opacity = Math.max(0,1-y/(.5*vh));
+  }
+}
+addEventListener("scroll",onScroll,{passive:true});
+addEventListener("resize",()=>{layoutRail();fitTitles()});
+
+/* ======================= SEARCH ======================= */
+const S = {prov:"",city:"",dist:""};
+const pop = $("#pop");
+let popFor = "";
+function openPop(f, btn){
+  document.querySelectorAll(".fld").forEach(b=>b.classList.toggle("act",b===btn));
+  if(popFor===f && pop.classList.contains("open")){ pop.classList.remove("open"); popFor=""; return }
+  popFor=f; let items=[];
+  if(f==="prov") items=[["",t("todas"),C.length]].concat(Object.keys(PROV).map(p=>[p,pn(p),C.filter(c=>c.prov===p).length]));
+  if(f==="city") items=[["",t("todasC"),""]].concat(C.filter(c=>(!S.prov||c.prov===S.prov)&&(!S.dist||c.d===S.dist)).map(c=>[c.slug,c.city,c.prov]));
+  if(f==="dist") items=[["",t("todosD"),""]].concat(["W","C","E"].map(d=>[d,DIST[d][lang],C.filter(c=>c.d===d).length]));
+  pop.innerHTML = items.map(([v,l,s])=>`<button data-v="${esc(v)}" class="${S[f]===v?"sel":""}">${esc(l)}<span>${esc(s)}</span></button>`).join("");
+  const r = btn.getBoundingClientRect(), pr = $("#search").getBoundingClientRect();
+  pop.style.left = Math.max(0,Math.min(r.left-pr.left, pr.width-270))+"px";
+  pop.classList.add("open");
+}
+document.querySelectorAll(".fld").forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();openPop(b.dataset.f,b)}));
+pop.addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b) return; e.stopPropagation();
+  S[popFor]=b.dataset.v;
+  if(popFor==="prov"){ if(S.city && C.find(c=>c.slug===S.city)?.prov!==S.prov && S.prov) S.city=""; filt=S.prov||"ALL"; }
+  if(popFor==="city" && S.city){ const c=C.find(c=>c.slug===S.city); S.prov=c.prov; }
+  updFields(); renderGrid(); pop.classList.remove("open");
+  const next = {prov:"city",dist:"city"}[popFor];
+  if(next && !S.city) setTimeout(()=>openPop(next,document.querySelector(`.fld[data-f=${next}]`)),180);
+  else popFor="";
+});
+addEventListener("click",()=>{pop.classList.remove("open");popFor=""});
+function updFields(){
+  $("#fProv").textContent = S.prov?pn(S.prov):t("fProv");
+  $("#fCity").textContent = S.city?C.find(c=>c.slug===S.city).city:t("fCity");
+  $("#fDist").textContent = S.dist?DIST[S.dist][lang]:t("fDist");
+}
+$("#go").addEventListener("click",e=>{
+  e.stopPropagation(); pop.classList.remove("open");
+  filt = S.prov||"ALL"; showAll = !!(S.prov||S.dist); renderGrid();
+  if(S.city){ const c=C.find(c=>c.slug===S.city); const card=document.querySelector(`.card[data-s="${c.slug}"]`);
+    card.scrollIntoView({behavior:"smooth",block:"center"}); setTimeout(()=>openDetail(c,card),700); }
+  else $("#iglesias").scrollIntoView({behavior:"smooth"});
+});
+
+/* ======================= GRID ======================= */
+let filt = "ALL", showAll = false;
+let favs = []; try{ favs = JSON.parse(localStorage.getItem("cupc-favs")||"[]") }catch(e){}
+function cardHTML(c){
+  return `<div class="card" role="button" tabindex="0" data-s="${c.slug}">
+   <div class="im" style="background-image:url(${img(c.prov)});background-position:${POS[c.i%POS.length]}"></div>
+   <span class="tag">${c.prov} <span>· ${esc(DIST[c.d][lang])}</span></span>
+   <button class="fav ${favs.includes(c.slug)?"on":""}" aria-label="Guardar">${IC.heart}</button>
+   <div class="bot"><b>${esc(c.city)}</b><small>${IC.pin}${esc(c.addr.split(",")[0])}</small><em>${esc(c.roles[0]==="Preacher"?t("predicador"):t("pastor"))} ${esc(c.min)}</em></div></div>`;
+}
+function list(){
+  let l = C.filter(c=>(filt==="ALL"||c.prov===filt)&&(!S.dist||c.d===S.dist));
+  if(filt==="ALL" && !S.dist && !showAll) l = FEATURED.map(s=>C.find(c=>c.slug===s));
+  return l;
+}
+function renderChips(){
+  $("#chips").innerHTML = [["ALL",t("todas")]].concat(Object.keys(PROV).map(p=>[p,pn(p)])).map(([k,l])=>`<button class="chip ${filt===k?"on":""}" data-k="${k}">${esc(l)}</button>`).join("");
+}
+function renderGrid(){
+  renderChips();
+  const l = list();
+  $("#grid").innerHTML = l.length ? l.map(cardHTML).join("") : `<div class="empty" style="grid-column:1/-1">${esc(t("nlEmpty"))}</div>`;
+  $("#seeall").textContent = showAll&&filt==="ALL" ? t("verMenos") : t("verTodas");
+  observeCards();
+}
+const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ const el=e.target; const col=[...el.parentNode.children].indexOf(el)%4;
+  setTimeout(()=>el.classList.add("vis"),col*90); io.unobserve(el);} }),{threshold:.12});
+function observeCards(root=document){ root.querySelectorAll(".card:not(.vis)").forEach(c=>io.observe(c)) }
+$("#chips").addEventListener("click",e=>{const b=e.target.closest(".chip"); if(!b) return; filt=b.dataset.k; S.prov=filt==="ALL"?"":filt; S.city=""; updFields(); renderGrid();});
+$("#seeall").addEventListener("click",()=>{ if(filt!=="ALL"){filt="ALL";S.prov="";showAll=true;} else showAll=!showAll; updFields(); renderGrid(); });
+function cardClick(e){
+  const card = e.target.closest(".card"); if(!card) return;
+  const fav = e.target.closest(".fav");
+  if(fav){ e.stopPropagation(); const s=card.dataset.s; favs = favs.includes(s)?favs.filter(x=>x!==s):favs.concat(s);
+    try{localStorage.setItem("cupc-favs",JSON.stringify(favs))}catch(_){}
+    fav.classList.toggle("on"); fav.classList.remove("pop1"); void fav.offsetWidth; fav.classList.add("pop1"); return; }
+  openDetail(C.find(c=>c.slug===card.dataset.s), card);
+}
+document.addEventListener("click",cardClick);
+document.addEventListener("keydown",e=>{ if(e.key==="Enter"&&e.target.classList?.contains("card")) cardClick(e);
+  if(e.key==="Escape"){ closeDetail(); closeDep(); closeMenus(); } if(e.key==="ArrowRight"&&scrollY<innerHeight*.5) goTo((cur_i+1)%3); if(e.key==="ArrowLeft"&&scrollY<innerHeight*.5) goTo((cur_i+2)%3); });
+
+/* ======================= DETAIL ======================= */
+const det = $("#detail");
+function detailHTML(c){
+  const same = C.filter(x=>x.prov===c.prov&&x.slug!==c.slug), dist = C.filter(x=>x.d===c.d);
+  const sim = (same.length>=2?same:C.filter(x=>x.d===c.d&&x.slug!==c.slug)).slice(0,4);
+  const intro = INTRO[c.prov];
+  const maps = "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(c.addr);
+  return `<div class="crumb rise" style="transition-delay:.25s"><a data-home>${esc(t("inicio"))}</a>›<a data-home="iglesias">${esc(t("crIgl"))}</a>›<a data-prov="${c.prov}">${esc(pn(c.prov))}</a>›<span class="last">${esc(c.city)}</span></div>
+  <div class="dcols">
+   <div>
+    <div class="dmain" id="dmain"><div class="im" style="background-image:url(${img(c.prov)});background-position:${POS[c.i%POS.length]}"></div></div>
+    <div class="dthumbs rise" style="transition-delay:.32s">
+      <div style="background-image:url(assets/fotos/culto.jpg)"></div><div style="background-image:url(assets/fotos/biblia.jpg)"></div>
+      <div class="more" data-prov="${c.prov}" style="background-image:url(${img(c.prov)})"><span><b>+${same.length}</b>${esc(t("masIgl"))}</span></div>
+    </div>
+   </div>
+   <div>
+    <h2 class="dname rise" style="transition-delay:.3s">CUPC-EPUC <strong>${esc(c.city)}</strong></h2>
+    <div class="host rise" style="transition-delay:.37s"><span class="av">${esc(initials(c.min))}</span>${esc(c.roles[0]==="Preacher"?t("predicador"):t("pastor"))} <b>${esc(c.min)}</b>${c.sp?` <span style="color:var(--mute)">· ${esc(t("esposa"))}: ${esc(c.sp)}</span>`:""}</div>
+    <div class="roles rise" style="transition-delay:.42s">${c.roles.map(r=>`<span>${esc(roleTx(r))}</span>`).join("")}</div>
+    <h3 class="dsub rise" style="transition-delay:.46s">${esc(t("sobre"))} ${esc(pn(c.prov))}</h3>
+    <p class="dtext rise" style="transition-delay:.5s">${esc(intro[lang])}${intro.draft?` <em style="color:var(--blue);font-size:13px">(${esc(t("draft"))})</em>`:""}</p>
+    <div class="visit rise" style="transition-delay:.56s">
+      <div class="addr">
+        <div class="row">${IC.pin}<span><small>${esc(t("dir"))}</small>${esc(c.addr)}</span></div>
+        <div class="row">${IC.tel}<span><small>${esc(t("tel"))}</small>${esc(c.tel)}</span></div>
+        <div class="row">${IC.mail}<span><small>${esc(t("mail"))}</small>${esc(c.mail)}</span></div>
+        <div class="row">${IC.clock}<span>${esc(t("horario"))}</span></div>
+      </div>
+      <div class="btns"><a class="btn" href="${maps}" target="_blank" rel="noopener">${IC.send}${esc(t("llegar"))}</a>
+        <button class="btn ghost" id="copyMail" data-m="${esc(c.mail)}">${IC.mail}${esc(t("escribir"))}</button></div>
+    </div>
+    <div class="distrow rise" style="transition-delay:.62s"><b>${dist.length}</b> ${esc(t("enDist"))} ${esc(DIST[c.d][lang])}
+      <span class="avs">${dist.filter(x=>x.slug!==c.slug).slice(0,4).map(x=>`<span class="av" title="${esc(x.min)}">${esc(initials(x.min))}</span>`).join("")}</span></div>
+    <h3 class="dsub rise" style="transition-delay:.68s">${esc(t("deps2"))}</h3>
+    <div class="amen rise" style="transition-delay:.72s">${t("deps").map((d,k)=>`<div>${IC[["youth","kids","media","ladies"][k]]}${esc(d[0])}</div>`).join("")}</div>
+   </div>
+  </div>
+  <div class="similar"><div class="shead"><h2 class="t" style="font-size:clamp(26px,2.4vw,36px)">${esc(t("otras"))} ${esc(same.length>=2?pn(c.prov):DIST[c.d][lang])}</h2></div>
+    <div class="grid">${sim.map(cardHTML).join("")}</div></div>`;
+}
+function openDetail(c, card){
+  if(!c) return;
+  $("#din").innerHTML = detailHTML(c); det.scrollTop = 0; det.classList.add("open"); onScroll();
+  try{ history.replaceState(null,"","#iglesia-"+c.slug) }catch(e){ location.hash = "iglesia-"+c.slug }
+  const main = $("#dmain");
+  const from = card?.querySelector(".im")?.getBoundingClientRect();
+  if(from && from.width){
+    const fl = document.createElement("div"); fl.className="flight";
+    Object.assign(fl.style,{left:from.left+"px",top:from.top+"px",width:from.width+"px",height:from.height+"px",backgroundImage:`url(${img(c.prov)})`,backgroundPosition:POS[c.i%POS.length]});
+    document.body.appendChild(fl);
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{ const to = main.getBoundingClientRect();
+      Object.assign(fl.style,{left:to.left+"px",top:to.top+"px",width:to.width+"px",height:to.height+"px",borderRadius:"10px"}); }));
+    setTimeout(()=>{ main.classList.add("landed"); fl.remove(); },920);
+  } else main.classList.add("landed");
+  observeCards(det);
+}
+function closeDetail(to){
+  if(!det.classList.contains("open")) return;
+  det.classList.remove("open"); try{ history.replaceState(null,"",location.pathname+location.search) }catch(e){}
+  setTimeout(()=>{ onScroll(); if(to) document.getElementById(to)?.scrollIntoView({behavior:"smooth"}) },80);
+}
+det.addEventListener("click",e=>{
+  const h = e.target.closest("[data-home]"); if(h){ e.preventDefault(); closeDetail(h.dataset.home||null); if(!h.dataset.home) scrollTo({top:0,behavior:"smooth"}); return; }
+  const p = e.target.closest("[data-prov]"); if(p){ filt=p.dataset.prov; S.prov=filt; S.city=""; updFields(); renderGrid(); closeDetail("iglesias"); return; }
+  const m = e.target.closest("#copyMail"); if(m){ e.stopPropagation(); navigator.clipboard?.writeText(m.dataset.m).then(()=>{ m.classList.add("done"); m.lastChild.textContent=" "+t("enviado")+": "+m.dataset.m; }).catch(()=>{ m.lastChild.textContent=" "+m.dataset.m; }); }
+});
+$("#home").addEventListener("click",e=>{ if(det.classList.contains("open")||dpage.classList.contains("open")){ e.preventDefault(); closeDetail(); closeDep(); scrollTo({top:0}); } });
+document.querySelectorAll("nav .links a, nav .nav-give").forEach(a=>a.addEventListener("click",()=>{closeDetail();closeDep();}));
+
+
+/* ======================= DEPARTMENTS ======================= */
+const DEPS = [
+ {slug:"jovenes", img:"dep-jovenes", com:[["Hernando Montero","Mississauga, ON"],["Arnold Valbuena","Brandon, MB"],["Sebastian Cruz","Rimouski, QC"]],
+  mis:{es:"Edificar a los jóvenes en la doctrina y el carácter de Cristo, para que vivan con propósito como una generación escogida.",fr:"Édifier les jeunes dans la doctrine et le caractère de Christ, pour qu'ils vivent avec un but comme une génération élue.",en:"To build up young people in the doctrine and character of Christ, so they live with purpose as a chosen generation."},
+  vis:{es:"Una juventud firme en la fe, unida en todo Canadá y lista para llevar el evangelio a su generación.",fr:"Une jeunesse ferme dans la foi, unie à travers le Canada et prête à porter l'Évangile à sa génération.",en:"Young people firm in the faith, united across Canada and ready to carry the gospel to their generation."}},
+ {slug:"ninos", img:"dep-ninos", com:[["Francisco Ruiz","Surrey, BC"],["",""],["",""]],
+  mis:{es:"Enseñar a los niños la Palabra de Dios y su valor como piedras preciosas para el Reino, con maestros preparados en cada iglesia.",fr:"Enseigner aux enfants la Parole de Dieu et leur valeur de pierres précieuses pour le Royaume, avec des moniteurs formés dans chaque église.",en:"To teach children God's Word and their worth as precious stones for the Kingdom, with trained teachers in every church."},
+  vis:{es:"Que cada niño de nuestras iglesias conozca a Jesús desde temprano y crezca firme en la verdad.",fr:"Que chaque enfant de nos églises connaisse Jésus dès son jeune âge et grandisse ferme dans la vérité.",en:"That every child in our churches knows Jesus early and grows firm in the truth."}},
+ {slug:"medios", img:"dep-medios", com:[["",""],["",""],["",""]],
+  mis:{es:"Apoyar y orientar a las iglesias en el uso de herramientas audiovisuales para comunicar el evangelio con excelencia.",fr:"Soutenir et accompagner les églises dans l'usage des outils audiovisuels pour communiquer l'Évangile avec excellence.",en:"To support and guide churches in using audiovisual tools to communicate the gospel with excellence."},
+  vis:{es:"Una iglesia conectada que lleva el mensaje a cada pantalla y cada hogar de Canadá.",fr:"Une Église connectée qui porte le message sur chaque écran et dans chaque foyer du Canada.",en:"A connected church that carries the message to every screen and every home in Canada."}},
+ {slug:"damas", img:"dep-damas", com:[["Olga Sanchez","Edmonton, AB"],["",""],["",""]],
+  mis:{es:"Coordinar, fortalecer y promover el ministerio femenino, apoyando el crecimiento espiritual, la unidad y el desarrollo integral de las mujeres.",fr:"Coordonner, fortifier et promouvoir le ministère féminin, en soutenant la croissance spirituelle, l'unité et le développement des femmes.",en:"To coordinate, strengthen and promote women's ministry, supporting the spiritual growth, unity and whole development of women."},
+  vis:{es:"Mujeres y familias formadas en el propósito divino de Dios, sirviendo con liderazgo y compromiso cristiano.",fr:"Des femmes et des familles façonnées selon le dessein de Dieu, servant avec leadership et engagement chrétien.",en:"Women and families shaped by God's divine purpose, serving with leadership and Christian commitment."}}
+];
+const DT = {
+ es:{mmHd:"Departamentos nacionales",drSite:"Sitio",comite:"Comité nacional",cargos:["Líder","Secretario(a)","Tesorero(a)"],tbd:"Por confirmar",mision:"Misión",vision:"Visión",
+     proxEv:"Próximos eventos",noEv:"Aún no hay eventos publicados",noEvS:"Los próximos encuentros de este departamento aparecerán aquí.",otros:"Otros departamentos",verDep:"Ver departamento",ministerios:"Ministerios",draft2:"Texto provisional, por confirmar con el departamento."},
+ fr:{mmHd:"Départements nationaux",drSite:"Site",comite:"Comité national",cargos:["Responsable","Secrétaire","Trésorier(ère)"],tbd:"À confirmer",mision:"Mission",vision:"Vision",
+     proxEv:"Prochains événements",noEv:"Aucun événement publié pour le moment",noEvS:"Les prochaines rencontres de ce département apparaîtront ici.",otros:"Autres départements",verDep:"Voir le département",ministerios:"Ministères",draft2:"Texte provisoire, à confirmer avec le département."},
+ en:{mmHd:"National departments",drSite:"Site",comite:"National committee",cargos:["Leader","Secretary","Treasurer"],tbd:"To be confirmed",mision:"Mission",vision:"Vision",
+     proxEv:"Upcoming events",noEv:"No events posted yet",noEvS:"This department's upcoming gatherings will appear here.",otros:"Other departments",verDep:"View department",ministerios:"Ministries",draft2:"Draft text, to be confirmed with the department."}
+};
+for(const k in DT) Object.assign(T[k], DT[k]);
+
+/* ====================== VIDEOS (una sola lista; filtros por evento y departamento) ====================== */
+const VIDEOS = [
+  {id:"pBWLg3yOW18", ev:"conv26", dep:null, svc:{es:"Servicio de clausura",fr:"Service de clôture",en:"Closing service"}, who:"Pastor Juan Carlos Monsalve", when:{es:"Domingo · 6:30 p. m.",fr:"Dimanche · 18 h 30",en:"Sunday · 6:30 PM"}, dur:"3:20:32", lng:"ES · EN"},
+  {id:"l5qi4ScWMU8", ev:"conv26", dep:0, svc:{es:"Servicio dirigido por los jóvenes",fr:"Service dirigé par les jeunes",en:"Youth-led service"}, who:"Pastor Jhon Toro", when:{es:"Domingo · 2:30 p. m.",fr:"Dimanche · 14 h 30",en:"Sunday · 2:30 PM"}, dur:"3:08:38", lng:"ES · EN"},
+  {id:"6BQeGc6T3rw", ev:"conv26", dep:1, svc:{es:"Servicio de Escuela Dominical",fr:"Service de l'École du dimanche",en:"Sunday School service"}, who:"Pastor Moisés Sara", when:{es:"Domingo · 10:30 a. m.",fr:"Dimanche · 10 h 30",en:"Sunday · 10:30 AM"}, dur:"2:41:32", lng:"ES · FR"},
+  {id:"AwNlmFVoEYE", ev:"conv26", dep:null, svc:{es:"Servicio evangelístico",fr:"Service d'évangélisation",en:"Evangelistic service"}, who:"Pastor Jhon Fabio García", when:{es:"Sábado · 6:00 p. m.",fr:"Samedi · 18 h",en:"Saturday · 6:00 PM"}, dur:"2:26:35", lng:"ES · EN"},
+  {id:"ChmyWDfOaYc", ev:"conv26", dep:3, svc:{es:"Servicio dirigido por las damas",fr:"Service dirigé par les dames",en:"Ladies-led service"}, who:"Pastor Carlos Alberto", when:{es:"Sábado · 2:00 p. m.",fr:"Samedi · 14 h",en:"Saturday · 2:00 PM"}, dur:"2:30:47", lng:"ES · EN"},
+  {id:"wLlGzgTKw98", ev:"conv26", dep:0, svc:{es:"Servicio dirigido por los jóvenes",fr:"Service dirigé par les jeunes",en:"Youth-led service"}, who:"Pastor Álvaro Rojas", when:{es:"Sábado · 9:00 a. m.",fr:"Samedi · 9 h",en:"Saturday · 9:00 AM"}, dur:"2:24:22", lng:"ES · FR"}
+];
+const VEV = {conv26:{es:"Convención 2026",fr:"Convention 2026",en:"Convention 2026"}};
+const VT = {
+  es:{nVid:"Videos",viT:"Videos",viP:"Transmisiones de nuestras convenciones y servicios especiales. Filtra por evento o por departamento.",viCanal:"Ver todo en YouTube",viTodos:"Todos",viDep:"Videos del departamento",viNone:"Este departamento aún no tiene videos publicados.",viGen:"General"},
+  fr:{nVid:"Vidéos",viT:"Vidéos",viP:"Diffusions de nos conventions et services spéciaux. Filtrez par événement ou par département.",viCanal:"Tout voir sur YouTube",viTodos:"Toutes",viDep:"Vidéos du département",viNone:"Ce département n'a pas encore de vidéos publiées.",viGen:"Général"},
+  en:{nVid:"Videos",viT:"Videos",viP:"Streams from our conventions and special services. Filter by event or by department.",viCanal:"See all on YouTube",viTodos:"All",viDep:"Department videos",viNone:"This department has no videos yet.",viGen:"General"}
+};
+for(const k in VT) Object.assign(T[k], VT[k]);
+let vFilt = "ALL";
+function vCard(v){
+  const tag = v.dep==null ? VEV[v.ev][lang] : t("deps")[v.dep][0].split(" · ")[0];
+  return `<a class="vcard" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener">
+    <div class="vth"><img src="assets/fotos/yt/${v.id}.jpg" alt=""><span class="vplay"></span><span class="vtag">${esc(tag)}</span><span class="vdur">${esc(v.dur)}</span></div>
+    <div class="vtx"><small>${esc(VEV[v.ev][lang])} · ${esc(v.lng)}</small><b>${esc(v.svc[lang])}</b><span>${esc(v.who)} · ${esc(v.when[lang])}</span></div></a>`;
+}
+function renderVideos(){
+  const used = [...new Set(VIDEOS.filter(v=>v.dep!=null).map(v=>v.dep))].sort();
+  const opts = [["ALL",t("viTodos")]].concat(Object.keys(VEV).map(k=>["ev:"+k,VEV[k][lang]])).concat(used.map(i=>["dep:"+i,t("deps")[i][0].split(" · ")[0]]));
+  $("#vchips").innerHTML = opts.map(([k,l])=>`<button class="chip ${vFilt===k?"on":""}" data-v="${k}">${esc(l)}</button>`).join("");
+  const list = VIDEOS.filter(v=> vFilt==="ALL" || (vFilt.startsWith("ev:") && v.ev===vFilt.slice(3)) || (vFilt.startsWith("dep:") && v.dep===+vFilt.slice(4)));
+  const g=$("#vgrid"); g.classList.toggle("feat", list.length>=4); g.innerHTML = list.map(vCard).join("");
+}
+$("#vchips").addEventListener("click",e=>{ const b=e.target.closest("[data-v]"); if(!b) return; vFilt=b.dataset.v; renderVideos(); });
+function depVideos(k){
+  const l = VIDEOS.filter(v=>v.dep===k);
+  return `<h2 class="h3t">${esc(t("viDep"))}</h2>` + (l.length ? `<div class="vgrid">${l.map(vCard).join("")}</div>` : `<p class="vempty">${esc(t("viNone"))} <a href="https://www.youtube.com/@cupc-epuc/streams" target="_blank" rel="noopener">${esc(t("viCanal"))} →</a></p>`);
+}
+const dpage = $("#dpage");
+function depHTML(k){
+  const d = DEPS[k], name = t("deps")[k];
+  const ev = `<div class="evempty">${IC.clock}<div><b>${esc(t("noEv"))}</b><span>${esc(t("noEvS"))}</span></div></div>`;
+  const mag = d.slug==="damas" ? `<h2 class="h3t">${esc(t("laR"))}</h2><div class="months" style="max-width:760px">${t("meses").map((m,i)=>MAG[i]?`<a href="https://cupc-epuc.org/wp-content/uploads/${MAG[i]}" target="_blank" rel="noopener">${esc(m)}</a>`:`<span>${esc(m)} · ${esc(t("prox"))}</span>`).join("")}</div>` : "";
+  return `<div class="dhero"><div class="im" style="background-image:url(assets/fotos/${d.img}.jpg)"></div>
+    <div class="tx"><div class="crumb"><a data-dhome>${esc(t("inicio"))}</a>›<a data-dhome="ministerios">${esc(t("ministerios"))}</a>›<span>${esc(name[0])}</span></div>
+    <h1>${esc(name[0])}</h1><p>${esc(name[1])}</p></div></div>
+  <div class="dbody">
+    <div class="mv2"><div><h3>${esc(t("mision"))}</h3><p>${esc(d.mis[lang])}</p></div><div><h3>${esc(t("vision"))}</h3><p>${esc(d.vis[lang])}</p></div></div>
+    <p class="draftn">${esc(t("draft2"))}</p>
+    <h2 class="h3t">${esc(t("comite"))}</h2>
+    <div class="comm">${d.com.map((m,i)=>`<div class="mem"><span class="av ${m[0]?"":"tbd"}">${m[0]?esc(initials(m[0])):"?"}</span><div><small>${esc(t("cargos")[i])}</small><b>${m[0]?esc(m[0]):`<i>${esc(t("tbd"))}</i>`}</b>${m[1]?`<span>${esc(m[1])}</span>`:""}</div></div>`).join("")}</div>
+    <h2 class="h3t">${esc(t("proxEv"))}</h2>${ev}
+    ${depVideos(k)}
+    ${mag}
+    <h2 class="h3t">${esc(t("otros"))}</h2>
+    <div class="others">${DEPS.map((o,i)=>i===k?"":`<button class="dep" data-dep="${i}"><div class="ov"><img src="assets/fotos/${o.img}.jpg" alt=""></div><div class="tx"><b>${esc(t("deps")[i][0])}</b><span class="more">${esc(t("verDep"))} →</span></div></button>`).join("")}</div>
+  </div>`;
+}
+let depOpen = -1;
+function openDep(k){
+  closeMenus(); if(det.classList.contains("open")) closeDetail();
+  depOpen = k; $("#dbackT").textContent = t("ministerios"); $("#dpin").innerHTML = depHTML(k); dpage.scrollTop = 0; dpage.classList.add("open"); onScroll();
+  try{ history.replaceState(null,"","#ministerio-"+DEPS[k].slug) }catch(e){}
+}
+function closeDep(to){
+  if(!dpage.classList.contains("open")) return;
+  dpage.classList.remove("open"); depOpen=-1; try{ history.replaceState(null,"",location.pathname+location.search) }catch(e){}
+  setTimeout(()=>{ onScroll(); if(to) document.getElementById(to)?.scrollIntoView({behavior:"smooth"}) },80);
+}
+dpage.addEventListener("click",e=>{
+  const h=e.target.closest("[data-dhome]"); if(h){ closeDep(h.dataset.dhome||null); if(!h.dataset.dhome) scrollTo({top:0,behavior:"smooth"}); return; }
+  const o=e.target.closest("[data-dep]"); if(o){ openDep(+o.dataset.dep); }
+});
+$("#deps").addEventListener("click",e=>{ const o=e.target.closest("[data-dep]"); if(o) openDep(+o.dataset.dep); });
+// mega menu
+const mega=$("#mega"), mmBtn=$("#mmBtn");
+function renderMenus(){
+  $("#megaRow").innerHTML = DEPS.map((d,i)=>`<a href="#ministerio-${d.slug}" data-dep="${i}"><img src="assets/fotos/${d.img}.jpg" alt=""><div><b>${esc(t("deps")[i][0])}</b><span>${esc(t("deps")[i][1].split(/[,.]/)[0])}</span></div></a>`).join("");
+  $("#drDeps").innerHTML = DEPS.map((d,i)=>`<a href="#ministerio-${d.slug}" data-dep="${i}"><img src="assets/fotos/${d.img}.jpg" alt="">${esc(t("deps")[i][0])}</a>`).join("");
+  $("#drLinks").innerHTML = [["iglesias","nIgl"],["nosotros","nNos"],["historia","hiT"],["junta","ftJ"],["ministerios","nMin"],["damas","laT"],["eventos","nEv"],["donar","nDon"]].map(([h,k])=>`<a href="#${h}" data-go="${h}">${esc(t(k))}</a>`).join("");
+}
+function closeMenus(){ mega.classList.remove("open"); mmBtn.setAttribute("aria-expanded","false"); $("#drawer").classList.remove("open"); $("#scrim").classList.remove("open"); }
+let mmT;
+mmBtn.addEventListener("click",e=>{ e.stopPropagation(); const o=!mega.classList.contains("open"); closeMenus(); if(o){mega.classList.add("open");mmBtn.setAttribute("aria-expanded","true");nav.classList.add("solid");} else onScroll(); });
+if(matchMedia("(hover:hover)").matches){
+  mmBtn.addEventListener("mouseenter",()=>{clearTimeout(mmT);mega.classList.add("open");mmBtn.setAttribute("aria-expanded","true");nav.classList.add("solid")});
+  [mmBtn,mega].forEach(el=>el.addEventListener("mouseleave",()=>{mmT=setTimeout(()=>{mega.classList.remove("open");mmBtn.setAttribute("aria-expanded","false");onScroll()},220)}));
+  mega.addEventListener("mouseenter",()=>clearTimeout(mmT));
+}
+[mega,$("#drawer")].forEach(el=>el.addEventListener("click",e=>{
+  const a=e.target.closest("[data-dep]"); if(a){ e.preventDefault(); openDep(+a.dataset.dep); return; }
+  const g=e.target.closest("[data-go]"); if(g){ e.preventDefault(); closeMenus(); closeDep(); closeDetail(); setTimeout(()=>document.getElementById(g.dataset.go)?.scrollIntoView({behavior:"smooth"}),120); }
+}));
+$("#menuBtn").addEventListener("click",e=>{ e.stopPropagation(); closeMenus(); $("#drawer").classList.add("open"); $("#scrim").classList.add("open"); });
+$("#drawerX").addEventListener("click",closeMenus); $("#scrim").addEventListener("click",closeMenus);
+addEventListener("click",e=>{ if(!e.target.closest("#mega,#mmBtn")) { if(mega.classList.contains("open")){ mega.classList.remove("open"); mmBtn.setAttribute("aria-expanded","false"); onScroll(); } } });
+
+/* ======================= STATIC SECTIONS ======================= */
+function renderStatic(){
+  document.querySelectorAll("[data-i]").forEach(el=>{ const v=t(el.dataset.i); if(typeof v==="string") el.textContent=v; });
+  $("#beliefs").innerHTML = t("bel").map((b,k)=>`<div class="bel">${IC[["globe","drop","flame","book"][k]]}<h4>${esc(b[0])}</h4><p>${esc(b[1])}</p></div>`).join("");
+  $("#board").innerHTML = BOARD.map(([n,f],k)=>`<div class="person"><img src="assets/fotos/${f}.jpg" alt="${esc(n)}"><div><b>${esc(n)}</b><span>${esc(t("board")[k])}</span></div></div>`).join("");
+  $("#deps").innerHTML = t("deps").map((d,k)=>`<button class="dep" data-dep="${k}"><div class="ov"><img src="assets/fotos/${DEPIMG[k]}.jpg" alt=""></div><div class="tx"><b>${esc(d[0])}</b><p>${esc(d[1])}</p><span class="more">${esc(t("verDep"))} →</span></div></button>`).join("");
+  if(typeof renderMenus==="function") renderMenus();
+  $("#months").innerHTML = t("meses").map((m,k)=>MAG[k]?`<a href="https://cupc-epuc.org/wp-content/uploads/${MAG[k]}" target="_blank" rel="noopener">${esc(m)}</a>`:`<span title="${esc(t("prox"))}">${esc(m)} · ${esc(t("prox"))}</span>`).join("");
+  $("#events").innerHTML = `
+   <div class="ev"><div class="hd"><div><b>Fructify · ${esc(t("conv"))}</b><span>Sheraton Laval, QC · ${esc(t("f1"))}</span><br><span class="past">${esc(t("pasado"))}</span></div><img src="assets/fotos/fructify.png" alt="Fructify"></div>
+     <ul>${CONV.map((r,k)=>`<li><time>${esc(t(r[0]))} ${r[1]}</time><span>${esc(t("conS")[k])}<small>${esc(t("dirige"))}: ${esc(r[2])} · ${esc(t("predica"))}: ${esc(r[3])}</small></span></li>`).join("")}</ul>
+     <div class="lk"><a class="btn ghost" href="https://events.cupc-epuc.org/wp-content/uploads/2025/07/RESERVAS-HOTEL-CONVENCION-2025-1.pdf" target="_blank" rel="noopener">${esc(t("hotel"))}</a></div></div>
+   <div class="ev"><div class="hd"><div><b>${esc(t("sem"))}</b><span>Sheraton Laval, QC · ${esc(t("f2"))}</span><br><span class="past">${esc(t("pasado"))}</span></div></div>
+     <ul>${AUD.map(a=>`<li><time>MP3</time><a href="https://events.cupc-epuc.org/wp-content/uploads/2025/08/${a[2]}" target="_blank" rel="noopener" style="text-decoration:none">${esc(a[0])}<small>${esc(a[1])}</small></a></li>`).join("")}</ul>
+     <div class="lk"><a class="btn ghost" href="https://cupc-epuc.org/wp-content/uploads/2025/07/TEMAS-SEMINARIO-DE-PASTORES-2025.pdf" target="_blank" rel="noopener">${esc(t("temas"))}</a>
+       <a class="btn ghost" href="https://drive.google.com/drive/folders/1cHuh82kbwzrKvk4sq3D5iuLmYHsYxkiW" target="_blank" rel="noopener">${esc(t("asam"))}</a></div></div>`;
+
+  $("#uses").innerHTML = t("dnUses").map((u,k)=>`<li>${IC[["globe","flame","youth","ladies"][k]]}<span>${esc(u)}</span></li>`).join("");
+  $("#steps").innerHTML = t("dnSteps").map(x=>`<li><span>${esc(x)}</span></li>`).join("");
+  $("#ftProv").innerHTML = Object.keys(PROV).map(p=>`<a href="#iglesias" data-fp="${p}">${esc(pn(p))}</a>`).join("");
+  const lg = lang==="fr"?"fr":"en";
+  $("#logoW").src=`assets/logo-${lg}-blanco.png`; $("#logoC").src=`assets/logo-${lg}.png`; $("#logoF").src=`assets/logo-${lg}-blanco.png`;
+  document.documentElement.lang = lang;
+  document.querySelectorAll("#lang button").forEach(b=>b.classList.toggle("on",b.dataset.l===lang));
+}
+$("#copyGive").addEventListener("click",e=>{const b=e.currentTarget, m=$("#giveMail").textContent;
+  navigator.clipboard?.writeText(m).then(()=>{b.textContent=t("dnCopied");setTimeout(()=>b.textContent=t("dnCopy"),2000)}).catch(()=>{});});
+$("#ftProv").addEventListener("click",e=>{const a=e.target.closest("[data-fp]"); if(!a) return; filt=a.dataset.fp; S.prov=filt; updFields(); renderGrid();});
+$("#lang").addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b) return; lang=b.dataset.l; try{localStorage.setItem("cupc-lang",lang)}catch(_){}
+  renderStatic(); updFields(); renderGrid(); setCap(); renderVideos(); if(depOpen>=0) openDep(depOpen);
+  stack.querySelectorAll(".slide h1").forEach((h,i)=>{ h.innerHTML = t("slides")[i].map(l=>`<span class="ln">${l.split(" ").map(w=>`<span class="w" style="transform:none">${esc(w)}</span>`).join("")}</span>`).join(""); });
+  fitTitles();
+  if(depOpen>=0){ $("#dpin").innerHTML = depHTML(depOpen); }
+  if(det.classList.contains("open")){ const s=location.hash.replace("#iglesia-",""); const c=C.find(x=>x.slug===s); if(c){ $("#din").innerHTML=detailHTML(c); $("#dmain").classList.add("landed"); observeCards(det);} }
+});
+
+/* ======================= INIT ======================= */
+renderStatic(); buildSlides(); layoutRail(); fitTitles(); setCap(); document.fonts?.ready.then(()=>{fitTitles()}); renderGrid(); updFields(); renderVideos(); onScroll();
+setTimeout(()=>{hero.classList.add("go");hero.parentNode.classList.add("go")},250);
+thumbs.forEach((th,k)=>setTimeout(()=>th.classList.add("in"),350+k*140));
+setTimeout(()=>{ $("#r1").style.opacity=1; $("#r2").style.opacity=1; },500);
+setTimeout(()=>$("#cap").classList.remove("off"),900);
+schedule();
+renderMenus();
+const hd = location.hash.match(/^#ministerio-(.+)$/); if(hd){ const k=DEPS.findIndex(d=>d.slug===hd[1]); if(k>=0) setTimeout(()=>openDep(k),300); }
+const h = location.hash.match(/^#iglesia-(.+)$/); if(h){ const c=C.find(x=>x.slug===h[1]); if(c) setTimeout(()=>openDetail(c,null),300); }
+}
+</script>
+</body>
+</html>
