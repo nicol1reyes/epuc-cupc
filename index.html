@@ -73,8 +73,8 @@ nav.top.solid .pill .dot svg{stroke:#fff}
   background:linear-gradient(180deg,rgba(255,255,255,.97) 0%,rgba(255,255,255,.95) 45%,rgba(255,255,255,.55) 100%);
   -webkit-background-clip:text;background-clip:text;color:transparent;transform:translateY(105%)}
 .hero.go .slide h1 .w{transform:none;transition:transform 1.15s var(--out)}
-.clouds{position:absolute;left:-4%;right:-4%;bottom:-6%;height:78%;z-index:7;pointer-events:none;mix-blend-mode:screen}
-.clouds i,.ctop i{position:absolute;inset:0;background:url(assets/nubes.jpg) center bottom/cover no-repeat;
+.clouds{position:absolute;left:-4%;right:-4%;bottom:-6%;height:78%;z-index:7;pointer-events:none}
+.clouds i,.ctop i{position:absolute;inset:0;background:url(assets/nubes.webp) center bottom/cover no-repeat;
   -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 38%);mask-image:linear-gradient(180deg,transparent 0%,#000 38%)}
 .clouds i.a{animation:drA 26s ease-in-out infinite alternate}
 .clouds i.b{transform:scaleX(-1);opacity:.85;animation:drB 34s ease-in-out infinite alternate}
@@ -84,8 +84,8 @@ nav.top.solid .pill .dot svg{stroke:#fff}
 .ctop i{transform:scaleY(-1)}
 .fade{position:absolute;left:0;right:0;bottom:0;height:46%;z-index:8;pointer-events:none;
   background:linear-gradient(180deg,rgba(237,240,246,0) 0%,rgba(237,240,246,.45) 45%,rgba(237,240,246,.92) 82%,#edf0f6 100%)}
-.mist{position:absolute;top:0;bottom:0;width:34vw;z-index:6;pointer-events:none;opacity:0;filter:blur(10px);
-  background:radial-gradient(ellipse 50% 60% at 50% 50%,rgba(230,238,255,.78),transparent 70%)}
+.mist{position:absolute;top:0;bottom:0;width:34vw;z-index:6;pointer-events:none;opacity:0;
+  background:radial-gradient(ellipse 50% 60% at 50% 50%,rgba(230,238,255,.7),rgba(230,238,255,.25) 45%,transparent 72%)}
 
 /* rail */
 .rail{position:absolute;inset:0;z-index:9;pointer-events:none;will-change:transform}
@@ -184,7 +184,7 @@ section.blk{padding-top:clamp(70px,9vw,130px);padding-bottom:clamp(70px,9vw,130p
 .bel p{margin:.4em 0 0;font-size:14.5px;color:var(--ink2)}
 
 .story{position:relative;color:#fff;background:var(--navy);overflow:hidden}
-.story .bgp{position:absolute;inset:0;background:url(assets/fotos/hero3.jpg) center/cover;opacity:.22}
+.story .bgp{position:absolute;inset:0;background:url(assets/fotos/hero3.webp) center/cover;opacity:.22}
 .story::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(75,108,183,.85),rgba(24,40,72,.96) 60%);z-index:1}
 .story .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(30px,5vw,80px)}
 .story h2.t{color:#fff}
@@ -295,7 +295,7 @@ footer .copy{border-top:1px solid rgba(255,255,255,.15);margin-top:44px;padding-
 
 /* donaciones */
 .give-s{position:relative;color:#fff;background:var(--navy);overflow:hidden;border-radius:24px;margin:0 var(--pad);padding:clamp(28px,5vw,70px)}
-.give-s::before{content:"";position:absolute;inset:0;background:url(assets/fotos/hero2.jpg) center 60%/cover;opacity:.28}
+.give-s::before{content:"";position:absolute;inset:0;background:url(assets/fotos/hero2.webp) center 60%/cover;opacity:.28}
 .give-s::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(24,40,72,.96) 35%,rgba(75,108,183,.75))}
 .give-s>div{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(26px,4vw,64px);align-items:center}
 .give-s h2.t{color:#fff}
@@ -532,7 +532,7 @@ nav.top .links a,nav.top .links button{white-space:nowrap}
         <div><b>1998</b><span data-i="stA">en Canadá desde</span></div>
       </div>
     </div>
-    <div class="pic"><img src="assets/fotos/biblia.jpg" alt="">
+    <div class="pic"><img loading="lazy" decoding="async" src="assets/fotos/biblia.webp" alt="">
       <div class="badge"><img src="assets/logo-en.png" alt="CUPC-EPUC" style="height:auto;width:100%"></div></div>
   </div>
   <div class="beliefs" id="beliefs"></div>
@@ -567,7 +567,7 @@ nav.top .links a,nav.top .links button{white-space:nowrap}
 
 <section class="blk wrap" id="damas" style="padding-top:0">
   <div class="ladies">
-    <div class="cover"><img src="assets/fotos/revista.jpg" alt="En tu camino"></div>
+    <div class="cover"><img loading="lazy" decoding="async" src="assets/fotos/revista.webp" alt="En tu camino"></div>
     <div>
       <img class="dl" src="assets/fotos/damas-logo.png" alt="Ladies Committee">
       <h2 class="t" data-i="laT">Comité Nacional de Damas</h2>
@@ -827,9 +827,9 @@ en:{capGo:["See churches","Who we are","Read our story"],nDon:"Give",dnT:"Sow in
 };
 
 const SLIDES = [
- {ph:"assets/fotos/hero1.jpg",pos:"center 55%",th:"assets/fotos/th1.jpg"},
- {ph:"assets/fotos/hero2.jpg",pos:"center 60%",th:"assets/fotos/th2.jpg"},
- {ph:"assets/fotos/hero3.jpg",pos:"center 45%",th:"assets/fotos/th3.jpg"}
+ {ph:"assets/fotos/hero1.webp",pos:"center 55%",th:"assets/fotos/th1.webp"},
+ {ph:"assets/fotos/hero2.webp",pos:"center 60%",th:"assets/fotos/th2.webp"},
+ {ph:"assets/fotos/hero3.webp",pos:"center 45%",th:"assets/fotos/th3.webp"}
 ];
 const BOARD = [["Moises Sara","junta1"],["Carlos Espana","junta2"],["Giovanny Sanchez","junta3"],["Juan Monsalve","junta4"]];
 const DEPIMG = ["dep-jovenes","dep-ninos","dep-medios","dep-damas"];
@@ -863,7 +863,7 @@ const t = k => T[lang][k] ?? T.es[k];
 const pn = p => PROV[p].n[lang];
 const roleTx = r => lang==="en" ? r : (ROLE[r]?.[lang] || r);
 const initials = n => n.split(" ").filter(Boolean).slice(0,2).map(w=>w[0]).join("");
-const img = p => `assets/fotos/${PROV[p].img}.jpg`;
+const img = p => `assets/fotos/${PROV[p].img}.webp`;
 const POS = ["center","30% 50%","70% 50%","50% 30%","50% 70%","20% 40%","80% 60%"];
 
 /* ======================= CURSOR ======================= */
@@ -949,7 +949,7 @@ let auto; const schedule = () => { clearTimeout(auto); auto = setTimeout(()=>goT
 // ken burns + parallax
 addEventListener("pointermove",e=>{px=(e.clientX/innerWidth-.5);py=(e.clientY/innerHeight-.5)});
 (function kb(now){
-  if(!busy){ const ph = stack.children[cur_i]?.querySelector(".ph"); if(ph){const s=1.04+Math.min(12,(now-liveStart)/1000)*.0035;
+  if(!busy && !document.hidden && scrollY < innerHeight && !document.querySelector(".detail.open")){ const ph = stack.children[cur_i]?.querySelector(".ph"); if(ph){const s=1.04+Math.min(12,(now-liveStart)/1000)*.0035;
     ph.style.transform=`translate(${-px*1.2}%,${-py*1}%) scale(${s})`;} }
   requestAnimationFrame(kb);
 })(performance.now());
@@ -965,7 +965,7 @@ function onScroll(){
     rail.style.transform=`translateY(${y*.2}px)`; rail.style.opacity = Math.max(0,1-y/(.5*vh));
   }
 }
-addEventListener("scroll",onScroll,{passive:true});
+let scT=0; addEventListener("scroll",()=>{ if(!scT) scT=requestAnimationFrame(()=>{scT=0; onScroll();}); },{passive:true});
 addEventListener("resize",()=>{layoutRail();fitTitles()});
 
 /* ======================= SEARCH ======================= */
@@ -1063,7 +1063,7 @@ function detailHTML(c){
    <div>
     <div class="dmain" id="dmain"><div class="im" style="background-image:url(${img(c.prov)});background-position:${POS[c.i%POS.length]}"></div></div>
     <div class="dthumbs rise" style="transition-delay:.32s">
-      <div style="background-image:url(assets/fotos/culto.jpg)"></div><div style="background-image:url(assets/fotos/biblia.jpg)"></div>
+      <div style="background-image:url(assets/fotos/culto.webp)"></div><div style="background-image:url(assets/fotos/biblia.webp)"></div>
       <div class="more" data-prov="${c.prov}" style="background-image:url(${img(c.prov)})"><span><b>+${same.length}</b>${esc(t("masIgl"))}</span></div>
     </div>
    </div>
@@ -1167,7 +1167,7 @@ let vFilt = "ALL";
 function vCard(v){
   const tag = v.dep==null ? VEV[v.ev][lang] : t("deps")[v.dep][0].split(" · ")[0];
   return `<a class="vcard" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener">
-    <div class="vth"><img src="assets/fotos/yt/${v.id}.jpg" alt=""><span class="vplay"></span><span class="vtag">${esc(tag)}</span><span class="vdur">${esc(v.dur)}</span></div>
+    <div class="vth"><img loading="lazy" decoding="async" src="assets/fotos/yt/${v.id}.webp" alt=""><span class="vplay"></span><span class="vtag">${esc(tag)}</span><span class="vdur">${esc(v.dur)}</span></div>
     <div class="vtx"><small>${esc(VEV[v.ev][lang])} · ${esc(v.lng)}</small><b>${esc(v.svc[lang])}</b><span>${esc(v.who)} · ${esc(v.when[lang])}</span></div></a>`;
 }
 function renderVideos(){
@@ -1187,7 +1187,7 @@ function depHTML(k){
   const d = DEPS[k], name = t("deps")[k];
   const ev = `<div class="evempty">${IC.clock}<div><b>${esc(t("noEv"))}</b><span>${esc(t("noEvS"))}</span></div></div>`;
   const mag = d.slug==="damas" ? `<h2 class="h3t">${esc(t("laR"))}</h2><div class="months" style="max-width:760px">${t("meses").map((m,i)=>MAG[i]?`<a href="https://cupc-epuc.org/wp-content/uploads/${MAG[i]}" target="_blank" rel="noopener">${esc(m)}</a>`:`<span>${esc(m)} · ${esc(t("prox"))}</span>`).join("")}</div>` : "";
-  return `<div class="dhero"><div class="im" style="background-image:url(assets/fotos/${d.img}.jpg)"></div>
+  return `<div class="dhero"><div class="im" style="background-image:url(assets/fotos/${d.img}.webp)"></div>
     <div class="tx"><div class="crumb"><a data-dhome>${esc(t("inicio"))}</a>›<a data-dhome="ministerios">${esc(t("ministerios"))}</a>›<span>${esc(name[0])}</span></div>
     <h1>${esc(name[0])}</h1><p>${esc(name[1])}</p></div></div>
   <div class="dbody">
@@ -1199,7 +1199,7 @@ function depHTML(k){
     ${depVideos(k)}
     ${mag}
     <h2 class="h3t">${esc(t("otros"))}</h2>
-    <div class="others">${DEPS.map((o,i)=>i===k?"":`<button class="dep" data-dep="${i}"><div class="ov"><img src="assets/fotos/${o.img}.jpg" alt=""></div><div class="tx"><b>${esc(t("deps")[i][0])}</b><span class="more">${esc(t("verDep"))} →</span></div></button>`).join("")}</div>
+    <div class="others">${DEPS.map((o,i)=>i===k?"":`<button class="dep" data-dep="${i}"><div class="ov"><img loading="lazy" decoding="async" src="assets/fotos/${o.img}.webp" alt=""></div><div class="tx"><b>${esc(t("deps")[i][0])}</b><span class="more">${esc(t("verDep"))} →</span></div></button>`).join("")}</div>
   </div>`;
 }
 let depOpen = -1;
@@ -1221,8 +1221,8 @@ $("#deps").addEventListener("click",e=>{ const o=e.target.closest("[data-dep]");
 // mega menu
 const mega=$("#mega"), mmBtn=$("#mmBtn");
 function renderMenus(){
-  $("#megaRow").innerHTML = DEPS.map((d,i)=>`<a href="#ministerio-${d.slug}" data-dep="${i}"><img src="assets/fotos/${d.img}.jpg" alt=""><div><b>${esc(t("deps")[i][0])}</b><span>${esc(t("deps")[i][1].split(/[,.]/)[0])}</span></div></a>`).join("");
-  $("#drDeps").innerHTML = DEPS.map((d,i)=>`<a href="#ministerio-${d.slug}" data-dep="${i}"><img src="assets/fotos/${d.img}.jpg" alt="">${esc(t("deps")[i][0])}</a>`).join("");
+  $("#megaRow").innerHTML = DEPS.map((d,i)=>`<a href="#ministerio-${d.slug}" data-dep="${i}"><img loading="lazy" decoding="async" src="assets/fotos/${d.img}.webp" alt=""><div><b>${esc(t("deps")[i][0])}</b><span>${esc(t("deps")[i][1].split(/[,.]/)[0])}</span></div></a>`).join("");
+  $("#drDeps").innerHTML = DEPS.map((d,i)=>`<a href="#ministerio-${d.slug}" data-dep="${i}"><img loading="lazy" decoding="async" src="assets/fotos/${d.img}.webp" alt="">${esc(t("deps")[i][0])}</a>`).join("");
   $("#drLinks").innerHTML = [["iglesias","nIgl"],["nosotros","nNos"],["historia","hiT"],["junta","ftJ"],["ministerios","nMin"],["damas","laT"],["eventos","nEv"],["donar","nDon"]].map(([h,k])=>`<a href="#${h}" data-go="${h}">${esc(t(k))}</a>`).join("");
 }
 function closeMenus(){ mega.classList.remove("open"); mmBtn.setAttribute("aria-expanded","false"); $("#drawer").classList.remove("open"); $("#scrim").classList.remove("open"); }
@@ -1245,12 +1245,12 @@ addEventListener("click",e=>{ if(!e.target.closest("#mega,#mmBtn")) { if(mega.cl
 function renderStatic(){
   document.querySelectorAll("[data-i]").forEach(el=>{ const v=t(el.dataset.i); if(typeof v==="string") el.textContent=v; });
   $("#beliefs").innerHTML = t("bel").map((b,k)=>`<div class="bel">${IC[["globe","drop","flame","book"][k]]}<h4>${esc(b[0])}</h4><p>${esc(b[1])}</p></div>`).join("");
-  $("#board").innerHTML = BOARD.map(([n,f],k)=>`<div class="person"><img src="assets/fotos/${f}.jpg" alt="${esc(n)}"><div><b>${esc(n)}</b><span>${esc(t("board")[k])}</span></div></div>`).join("");
-  $("#deps").innerHTML = t("deps").map((d,k)=>`<button class="dep" data-dep="${k}"><div class="ov"><img src="assets/fotos/${DEPIMG[k]}.jpg" alt=""></div><div class="tx"><b>${esc(d[0])}</b><p>${esc(d[1])}</p><span class="more">${esc(t("verDep"))} →</span></div></button>`).join("");
+  $("#board").innerHTML = BOARD.map(([n,f],k)=>`<div class="person"><img loading="lazy" decoding="async" src="assets/fotos/${f}.webp" alt="${esc(n)}"><div><b>${esc(n)}</b><span>${esc(t("board")[k])}</span></div></div>`).join("");
+  $("#deps").innerHTML = t("deps").map((d,k)=>`<button class="dep" data-dep="${k}"><div class="ov"><img loading="lazy" decoding="async" src="assets/fotos/${DEPIMG[k]}.webp" alt=""></div><div class="tx"><b>${esc(d[0])}</b><p>${esc(d[1])}</p><span class="more">${esc(t("verDep"))} →</span></div></button>`).join("");
   if(typeof renderMenus==="function") renderMenus();
   $("#months").innerHTML = t("meses").map((m,k)=>MAG[k]?`<a href="https://cupc-epuc.org/wp-content/uploads/${MAG[k]}" target="_blank" rel="noopener">${esc(m)}</a>`:`<span title="${esc(t("prox"))}">${esc(m)} · ${esc(t("prox"))}</span>`).join("");
   $("#events").innerHTML = `
-   <div class="ev"><div class="hd"><div><b>Fructify · ${esc(t("conv"))}</b><span>Sheraton Laval, QC · ${esc(t("f1"))}</span><br><span class="past">${esc(t("pasado"))}</span></div><img src="assets/fotos/fructify.png" alt="Fructify"></div>
+   <div class="ev"><div class="hd"><div><b>Fructify · ${esc(t("conv"))}</b><span>Sheraton Laval, QC · ${esc(t("f1"))}</span><br><span class="past">${esc(t("pasado"))}</span></div><img loading="lazy" decoding="async" src="assets/fotos/fructify.png" alt="Fructify"></div>
      <ul>${CONV.map((r,k)=>`<li><time>${esc(t(r[0]))} ${r[1]}</time><span>${esc(t("conS")[k])}<small>${esc(t("dirige"))}: ${esc(r[2])} · ${esc(t("predica"))}: ${esc(r[3])}</small></span></li>`).join("")}</ul>
      <div class="lk"><a class="btn ghost" href="https://events.cupc-epuc.org/wp-content/uploads/2025/07/RESERVAS-HOTEL-CONVENCION-2025-1.pdf" target="_blank" rel="noopener">${esc(t("hotel"))}</a></div></div>
    <div class="ev"><div class="hd"><div><b>${esc(t("sem"))}</b><span>Sheraton Laval, QC · ${esc(t("f2"))}</span><br><span class="past">${esc(t("pasado"))}</span></div></div>
