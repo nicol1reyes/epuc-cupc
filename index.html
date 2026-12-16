@@ -864,7 +864,6 @@ const pn = p => PROV[p].n[lang];
 const roleTx = r => lang==="en" ? r : (ROLE[r]?.[lang] || r);
 const initials = n => n.split(" ").filter(Boolean).slice(0,2).map(w=>w[0]).join("");
 const img = p => `assets/fotos/${PROV[p].img}.webp`;
-const cimg = c => `assets/ciudades/${c.slug}.webp`;
 const POS = ["center","30% 50%","70% 50%","50% 30%","50% 70%","20% 40%","80% 60%"];
 
 /* ======================= CURSOR ======================= */
@@ -1015,7 +1014,7 @@ let filt = "ALL", showAll = false;
 let favs = []; try{ favs = JSON.parse(localStorage.getItem("cupc-favs")||"[]") }catch(e){}
 function cardHTML(c){
   return `<div class="card" role="button" tabindex="0" data-s="${c.slug}">
-   <div class="im" style="background-image:url(${cimg(c)});background-position:center"></div>
+   <div class="im" style="background-image:url(${img(c.prov)});background-position:${POS[c.i%POS.length]}"></div>
    <span class="tag">${c.prov} <span>· ${esc(DIST[c.d][lang])}</span></span>
    <button class="fav ${favs.includes(c.slug)?"on":""}" aria-label="Guardar">${IC.heart}</button>
    <div class="bot"><b>${esc(c.city)}</b><small>${IC.pin}${esc(c.addr.split(",")[0])}</small><em>${esc(c.roles[0]==="Preacher"?t("predicador"):t("pastor"))} ${esc(c.min)}</em></div></div>`;
@@ -1062,7 +1061,7 @@ function detailHTML(c){
   return `<div class="crumb rise" style="transition-delay:.25s"><a data-home>${esc(t("inicio"))}</a>›<a data-home="iglesias">${esc(t("crIgl"))}</a>›<a data-prov="${c.prov}">${esc(pn(c.prov))}</a>›<span class="last">${esc(c.city)}</span></div>
   <div class="dcols">
    <div>
-    <div class="dmain" id="dmain"><div class="im" style="background-image:url(${cimg(c)});background-position:center"></div></div>
+    <div class="dmain" id="dmain"><div class="im" style="background-image:url(${img(c.prov)});background-position:${POS[c.i%POS.length]}"></div></div>
     <div class="dthumbs rise" style="transition-delay:.32s">
       <div style="background-image:url(assets/fotos/culto.webp)"></div><div style="background-image:url(assets/fotos/biblia.webp)"></div>
       <div class="more" data-prov="${c.prov}" style="background-image:url(${img(c.prov)})"><span><b>+${same.length}</b>${esc(t("masIgl"))}</span></div>
@@ -1101,7 +1100,7 @@ function openDetail(c, card){
   const from = card?.querySelector(".im")?.getBoundingClientRect();
   if(from && from.width){
     const fl = document.createElement("div"); fl.className="flight";
-    Object.assign(fl.style,{left:from.left+"px",top:from.top+"px",width:from.width+"px",height:from.height+"px",backgroundImage:`url(${cimg(c)})`,backgroundPosition:"center"});
+    Object.assign(fl.style,{left:from.left+"px",top:from.top+"px",width:from.width+"px",height:from.height+"px",backgroundImage:`url(${img(c.prov)})`,backgroundPosition:POS[c.i%POS.length]});
     document.body.appendChild(fl);
     requestAnimationFrame(()=>requestAnimationFrame(()=>{ const to = main.getBoundingClientRect();
       Object.assign(fl.style,{left:to.left+"px",top:to.top+"px",width:to.width+"px",height:to.height+"px",borderRadius:"10px"}); }));
